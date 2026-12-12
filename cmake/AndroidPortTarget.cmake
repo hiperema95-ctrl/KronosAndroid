@@ -4,6 +4,21 @@ function(marathon_configure_android_target TARGET_NAME)
         return()
     endif()
 
+    set(_ANDROID_PORT_SOURCES
+        "${CMAKE_SOURCE_DIR}/MarathonRecomp/os/android/android_platform.cpp"
+        "${CMAKE_SOURCE_DIR}/MarathonRecomp/os/android/nfd_android.cpp"
+        "${CMAKE_SOURCE_DIR}/MarathonRecomp/os/android/curl_android_stub.cpp"
+        "${CMAKE_SOURCE_DIR}/MarathonRecomp/os/android/android_virtual_controller.cpp"
+        "${CMAKE_SOURCE_DIR}/MarathonRecomp/os/android/android_mod_manager.cpp"
+        "${CMAKE_SOURCE_DIR}/MarathonRecomp/os/android/android_vulkan_scaler.cpp"
+        "${CMAKE_SOURCE_DIR}/MarathonRecomp/os/android/android_p2_server.cpp"
+    )
+    foreach(_src IN LISTS _ANDROID_PORT_SOURCES)
+        if(EXISTS "${_src}")
+            target_sources(${TARGET_NAME} PRIVATE "${_src}")
+        endif()
+    endforeach()
+
     target_include_directories(${TARGET_NAME} PRIVATE
         "${CMAKE_SOURCE_DIR}/MarathonRecomp/android_compat/include"
     )
@@ -12,6 +27,14 @@ function(marathon_configure_android_target TARGET_NAME)
         ${MARATHON_ANDROID_LIBS}
         ${MARATHON_ANDROID_FREETYPE_LIB}
     )
+
+    # Keep SDL3 JNI entrypoints exported when SDL3 is statically linked into libMarathonRecomp.so
+    if(TARGET SDL3-static)
+        target_link_options(${TARGET_NAME} PRIVATE
+            "-Wl,--undefined=JNI_OnLoad"
+            "-Wl,--undefined=Java_org_libsdl_app_SDLActivity_nativeSetupJNI"
+        )
+    endif()
 
     set_target_properties(${TARGET_NAME} PROPERTIES
         OUTPUT_NAME "MarathonRecomp"

@@ -71,8 +71,10 @@ static std::atomic<bool> g_diagActive{false};
 static std::atomic<uint64_t> g_diagStartMs{0};
 static std::vector<std::string> g_diagLines;
 
-// ADPF Thermal Manager handle (Android 11+ API 30)
+// ADPF Thermal Manager handle (Android 11+ API 30 loaded via dlsym for API 29 compile safety)
 static AThermalManager* g_thermalMgr = nullptr;
+using FnAThermalAcquire = AThermalManager* (*)();
+using FnAThermalRegister = int (*)(AThermalManager*, AThermal_StatusCallback, void*);
 
 static uint64_t MonotonicNowMs() {
     struct timespec ts{};
@@ -118,9 +120,13 @@ static void EnsureLogsOpened() {
     g_perfLogFile = std::fopen(perfPath.c_str(), "w");
 
     if (!g_thermalMgr) {
-        g_thermalMgr = AThermal_acquireManager();
-        if (g_thermalMgr) {
-            AThermal_registerThermalStatusListener(g_thermalMgr, OnThermalStatusChanged, nullptr);
+        auto acquireFn = reinterpret_cast<FnAThermalAcquire>(dlsym(RTLD_DEFAULT, "AThermal_acquireManager"));
+        auto registerFn = reinterpret_cast<FnAThermalRegister>(dlsym(RTLD_DEFAULT, "AThermal_registerThermalStatusListener"));
+        if (acquireFn && registerFn) {
+            g_thermalMgr = acquireFn();
+            if (g_thermalMgr) {
+                registerFn(g_thermalMgr, OnThermalStatusChanged, nullptr);
+            }
         }
     }
 }

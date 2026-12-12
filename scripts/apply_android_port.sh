@@ -142,18 +142,21 @@ if p.exists():
 PY_CFG
 
 echo "==> [8/8] Integrazione CMake Android arm64-v8a (libMarathonRecomp.so + Host Tools + Vulkan SPIR-V)..."
-python3 - "${UPSTREAM_DIR}/CMakeLists.txt" "${UPSTREAM_DIR}/thirdparty/CMakeLists.txt" "${UPSTREAM_DIR}/MarathonRecomp/CMakeLists.txt" << 'PY_CMAKE'
+python3 - "${UPSTREAM_DIR}/CMakeLists.txt" "${UPSTREAM_DIR}/thirdparty/CMakeLists.txt" "${UPSTREAM_DIR}/MarathonRecomp/CMakeLists.txt" "${UPSTREAM_DIR}/tools/CMakeLists.txt" << 'PY_CMAKE'
 import re, sys, pathlib
 
 root_cmake = pathlib.Path(sys.argv[1])
 tp_cmake = pathlib.Path(sys.argv[2])
 app_cmake = pathlib.Path(sys.argv[3])
+tools_cmake = pathlib.Path(sys.argv[4])
 
-def wrap_cmake_calls(src: str, keywords: list[str], condition: str) -> str:
+def wrap_cmake_calls(src: str, keywords: list[str], condition: str, only_commands: tuple[str, ...] | None = None) -> tuple[str, int]:
     """Safely wraps complete (single or multi-line) CMake calls matching keywords inside if(<condition>)...endif()."""
-    pattern = re.compile(r'(?im)^([ \t]*)(add_subdirectory|find_package|pkg_check_modules|include)\s*\(')
+    cmds = "|".join(only_commands) if only_commands else "add_subdirectory|find_package|pkg_check_modules|include"
+    pattern = re.compile(rf'(?im)^([ \t]*)({cmds})\s*\(')
     out = []
     pos = 0
+    count = 0
     for m in pattern.finditer(src):
         start = m.start()
         if start < pos:
@@ -181,8 +184,51 @@ def wrap_cmake_calls(src: str, keywords: list[str], condition: str) -> str:
             out.append(src[pos:start])
             out.append(f"{indent}if({condition})\n{stmt}\n{indent}endif()")
             pos = i
+            count += 1
     out.append(src[pos:])
-    return "".join(out)
+    return "".join(out), count
+
+def patch_tools_subdirectories(src: str) -> tuple[str, int]:
+    """Wraps ALL add_subdirectory(...tools...) calls with if(NOT ANDROID) and injects marathon_setup_android_host_tools() once on Android."""
+    pattern = re.compile(r'(?im)^([ \t]*)add_subdirectory\s*\(')
+    out = []
+    pos = 0
+    count = 0
+    injected = False
+    for m in pattern.finditer(src):
+        start = m.start()
+        if start < pos:
+            continue
+        indent = m.group(1)
+        depth = 0
+        i = m.end() - 1
+        in_quote = False
+        while i < len(src):
+            ch = src[i]
+            if ch == '"' and (i == 0 or src[i - 1] != '\\'):
+                in_quote = not in_quote
+            elif not in_quote:
+                if ch == '(':
+                    depth += 1
+                elif ch == ')':
+                    depth -= 1
+                    if depth == 0:
+                        i += 1
+                        break
+            i += 1
+        stmt = src[start:i]
+        # Match add_subdirectory(tools), add_subdirectory("tools/u8extract"), add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/tools/...), etc.
+        if re.search(r'(?i)(?:^|[(\"\s/])tools(?:[\"/\s)]|$)', stmt):
+            out.append(src[pos:start])
+            if not injected:
+                out.append(f"{indent}if(ANDROID)\n{indent}    marathon_setup_android_host_tools()\n{indent}endif()\n")
+                injected = True
+            out.append(f"{indent}if(NOT ANDROID)\n{stmt}\n{indent}endif()")
+            pos = i
+            count += 1
+    out.append(src[pos:])
+    result = "".join(out)
+    return result, count
 
 def replace_add_executable_for_android(src: str, target_name: str) -> str:
     """Replaces add_executable(<target> ...) with syntactically valid if(ANDROID) add_library(... SHARED ...) else() add_executable(...) endif()."""
@@ -230,34 +276,49 @@ if root_cmake.exists():
             s = s[:proj_match.end()] + inject_block + s[proj_match.end():]
         else:
             s = inject_block + s
-        s = re.sub(
-            r'(?m)^([ \t]*)add_subdirectory\s*\(\s*"?tools"?\s*\)',
-            r'\1if(ANDROID)\n\1    marathon_setup_android_host_tools()\n\1else()\n\1    add_subdirectory(tools)\n\1endif()',
-            s
-        )
-        s = wrap_cmake_calls(s, ["MarathonRecompLib", "MarathonRecomp"], "NOT MARATHON_ANDROID_HOST_TOOLS_ONLY")
+        s, tools_count = patch_tools_subdirectories(s)
+        if tools_count == 0 and "marathon_setup_android_host_tools" not in s:
+            s = s.replace(
+                'include("${CMAKE_SOURCE_DIR}/cmake/MarathonRecompAndroid.cmake")\n',
+                'include("${CMAKE_SOURCE_DIR}/cmake/MarathonRecompAndroid.cmake")\nif(ANDROID)\n    marathon_setup_android_host_tools()\nendif()\n',
+                1,
+            )
+        s, _ = wrap_cmake_calls(s, ["MarathonRecompLib", "MarathonRecomp"], "NOT MARATHON_ANDROID_HOST_TOOLS_ONLY", ("add_subdirectory",))
         root_cmake.write_text(s, encoding="utf-8")
-        print("Patched root CMakeLists.txt for KronosAndroid (Android + HostToolsOnly).")
+        print(f"Patched root CMakeLists.txt for KronosAndroid (wrapped {tools_count} tools add_subdirectory call(s)).")
+
+if tools_cmake.exists():
+    s = tools_cmake.read_text(encoding="utf-8")
+    if "marathon_setup_android_host_tools" not in s:
+        s = "if(ANDROID)\n    marathon_setup_android_host_tools()\n    return()\nendif()\n" + s
+        tools_cmake.write_text(s, encoding="utf-8")
+        print("Patched tools/CMakeLists.txt with Android host-tools short-circuit.")
 
 if tp_cmake.exists():
     s = tp_cmake.read_text(encoding="utf-8")
     if "marathon_setup_android_thirdparty" not in s:
-        s = wrap_cmake_calls(
+        s, tp_wrapped = wrap_cmake_calls(
             s,
             ["nativefiledialog", "nfd", "ffmpeg", "curl", "discord"],
             "NOT ANDROID",
         )
         s = "if(ANDROID)\n    marathon_setup_android_thirdparty()\nendif()\n" + s
         tp_cmake.write_text(s, encoding="utf-8")
-        print("Patched thirdparty/CMakeLists.txt for Android static deps.")
+        print(f"Patched thirdparty/CMakeLists.txt for Android static deps (wrapped {tp_wrapped} desktop dep call(s)).")
 
 if app_cmake.exists():
     s = app_cmake.read_text(encoding="utf-8")
     if "AndroidPortTarget.cmake" not in s:
+        s, curl_wrapped = wrap_cmake_calls(
+            s,
+            ["curl", "discord"],
+            "NOT ANDROID",
+            ("find_package", "pkg_check_modules", "add_subdirectory"),
+        )
         s = replace_add_executable_for_android(s, "MarathonRecomp")
-        s += '\nif(ANDROID)\n    include("${CMAKE_SOURCE_DIR}/cmake/AndroidPortTarget.cmake")\n    marathon_configure_android_target(MarathonRecomp)\nendif()\n'
+        s += '\nif(ANDROID)\n    marathon_setup_android_thirdparty()\n    include("${CMAKE_SOURCE_DIR}/cmake/AndroidPortTarget.cmake")\n    marathon_configure_android_target(MarathonRecomp)\nendif()\n'
         app_cmake.write_text(s, encoding="utf-8")
-        print("Patched MarathonRecomp/CMakeLists.txt to emit libMarathonRecomp.so on Android.")
+        print(f"Patched MarathonRecomp/CMakeLists.txt for Android libMarathonRecomp.so (wrapped {curl_wrapped} desktop find_package/subdir call(s)).")
 PY_CMAKE
 
 echo "==> Patch KronosAndroid Clean-Room applicata con successo!"

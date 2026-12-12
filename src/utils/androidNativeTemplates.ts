@@ -1134,8 +1134,10 @@ static std::atomic<bool> g_diagActive{false};
 static std::atomic<uint64_t> g_diagStartMs{0};
 static std::vector<std::string> g_diagLines;
 
-// ADPF Thermal Manager handle (Android 11+ API 30)
+// ADPF Thermal Manager handle (Android 11+ API 30 loaded via dlsym for API 29 compile safety)
 static AThermalManager* g_thermalMgr = nullptr;
+using FnAThermalAcquire = AThermalManager* (*)();
+using FnAThermalRegister = int (*)(AThermalManager*, AThermal_StatusCallback, void*);
 
 static uint64_t MonotonicNowMs() {
     struct timespec ts{};
@@ -1181,9 +1183,13 @@ static void EnsureLogsOpened() {
     g_perfLogFile = std::fopen(perfPath.c_str(), "w");
 
     if (!g_thermalMgr) {
-        g_thermalMgr = AThermal_acquireManager();
-        if (g_thermalMgr) {
-            AThermal_registerThermalStatusListener(g_thermalMgr, OnThermalStatusChanged, nullptr);
+        auto acquireFn = reinterpret_cast<FnAThermalAcquire>(dlsym(RTLD_DEFAULT, "AThermal_acquireManager"));
+        auto registerFn = reinterpret_cast<FnAThermalRegister>(dlsym(RTLD_DEFAULT, "AThermal_registerThermalStatusListener"));
+        if (acquireFn && registerFn) {
+            g_thermalMgr = acquireFn();
+            if (g_thermalMgr) {
+                registerFn(g_thermalMgr, OnThermalStatusChanged, nullptr);
+            }
         }
     }
 }
@@ -2088,9 +2094,10 @@ option(MARATHON_ANDROID_PORT "Enable Android arm64-v8a clean-room port" ON)
 if(ANDROID)
     message(STATUS "Configuring ${p.appName} v${p.appVersion} for Android arm64-v8a (API ${p.minSdk}+, Vulkan)")
 
-    set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE BOTH)
-    set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY BOTH)
-    set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE BOTH)
+    # Strictly prevent host x86_64 libraries (e.g. /usr/lib/x86_64-linux-gnu/libcurl.so) from leaking into Android NDK builds
+    set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+    set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+    set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
     set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 
     if(DEFINED MARATHON_ANDROID_FREETYPE_ROOT AND EXISTS "\${MARATHON_ANDROID_FREETYPE_ROOT}/lib/libfreetype.a")
@@ -2105,6 +2112,18 @@ if(ANDROID)
 
     if(DEFINED MARATHON_ANDROID_FFMPEG_ROOT AND EXISTS "\${MARATHON_ANDROID_FFMPEG_ROOT}/include/libavcodec/avcodec.h")
         list(APPEND CMAKE_FIND_ROOT_PATH "\${MARATHON_ANDROID_FFMPEG_ROOT}")
+    endif()
+
+    # Pre-register Android HttpURLConnection libcurl bridge variables & target so find_package(CURL) is never needed
+    set(CURL_FOUND TRUE CACHE BOOL "Android JNI HttpURLConnection libcurl bridge" FORCE)
+    set(CURL_INCLUDE_DIRS "\${CMAKE_SOURCE_DIR}/MarathonRecomp/android_compat/include" CACHE PATH "Android CURL headers" FORCE)
+    set(CURL_LIBRARIES "CURL::libcurl" CACHE STRING "Android CURL target" FORCE)
+    if(NOT TARGET CURL::libcurl)
+        add_library(marathon_android_curl INTERFACE)
+        add_library(CURL::libcurl ALIAS marathon_android_curl)
+        target_include_directories(marathon_android_curl INTERFACE
+            "\${CMAKE_SOURCE_DIR}/MarathonRecomp/android_compat/include"
+        )
     endif()
 
     add_compile_definitions(
@@ -2174,7 +2193,9 @@ function(marathon_setup_android_thirdparty)
 endfunction()
 
 macro(marathon_setup_android_host_tools)
-    if(ANDROID)
+    if(ANDROID AND NOT _MARATHON_ANDROID_HOST_TOOLS_DONE)
+        set(_MARATHON_ANDROID_HOST_TOOLS_DONE TRUE)
+        message(STATUS "${p.appName}: importing native Linux x86_64 host tools for Android cross-compilation...")
         set(_HOST_TOOL_MAP
             "file_to_c:MARATHON_HOST_FILE_TO_C"
             "u8extract:MARATHON_HOST_U8EXTRACT"
@@ -2192,21 +2213,49 @@ macro(marathon_setup_android_host_tools)
             if(NOT TARGET \${_tool_name})
                 add_executable(\${_tool_name} IMPORTED GLOBAL)
                 set_target_properties(\${_tool_name} PROPERTIES IMPORTED_LOCATION "\${\${_tool_var}}")
+                message(STATUS "  Host tool \${_tool_name} -> \${\${_tool_var}}")
             endif()
         endforeach()
 
+        # Cross-compile ONLY the ARM64 target libraries inside tools/ that MarathonRecomp links against
         set(THIRDPARTY_ROOT "\${CMAKE_SOURCE_DIR}/tools/XenonRecomp/thirdparty")
-        add_subdirectory("\${THIRDPARTY_ROOT}" "xenon-thirdparty")
-        add_subdirectory("\${CMAKE_SOURCE_DIR}/tools/XenonRecomp/XenonUtils" "xenon-utils")
-        add_subdirectory("\${CMAKE_SOURCE_DIR}/tools/XenosRecomp/thirdparty/zstd/build/cmake" "zstd")
+        if(EXISTS "\${THIRDPARTY_ROOT}/CMakeLists.txt")
+            set(XXHASH_BUILD_XXHSUM OFF CACHE BOOL "" FORCE)
+            add_subdirectory("\${THIRDPARTY_ROOT}" "\${CMAKE_BINARY_DIR}/xenon-thirdparty")
+        else()
+            if(EXISTS "\${THIRDPARTY_ROOT}/disasm/CMakeLists.txt" AND NOT TARGET disasm)
+                add_subdirectory("\${THIRDPARTY_ROOT}/disasm" "\${CMAKE_BINARY_DIR}/xenon-disasm")
+            endif()
+            if(EXISTS "\${THIRDPARTY_ROOT}/fmt/CMakeLists.txt" AND NOT TARGET fmt)
+                add_subdirectory("\${THIRDPARTY_ROOT}/fmt" "\${CMAKE_BINARY_DIR}/xenon-fmt")
+            endif()
+            if(EXISTS "\${THIRDPARTY_ROOT}/xxHash/cmake_unofficial/CMakeLists.txt" AND NOT TARGET xxhash)
+                set(XXHASH_BUILD_XXHSUM OFF CACHE BOOL "" FORCE)
+                add_subdirectory("\${THIRDPARTY_ROOT}/xxHash/cmake_unofficial" "\${CMAKE_BINARY_DIR}/xenon-xxhash")
+            endif()
+        endif()
+
+        if(EXISTS "\${CMAKE_SOURCE_DIR}/tools/XenonRecomp/XenonUtils/CMakeLists.txt" AND NOT TARGET XenonUtils)
+            add_subdirectory("\${CMAKE_SOURCE_DIR}/tools/XenonRecomp/XenonUtils" "\${CMAKE_BINARY_DIR}/xenon-utils")
+        endif()
+
+        if(EXISTS "\${CMAKE_SOURCE_DIR}/tools/XenosRecomp/thirdparty/zstd/build/cmake/CMakeLists.txt" AND NOT TARGET libzstd_static)
+            set(ZSTD_BUILD_PROGRAMS OFF CACHE BOOL "" FORCE)
+            set(ZSTD_BUILD_SHARED OFF CACHE BOOL "" FORCE)
+            set(ZSTD_BUILD_STATIC ON CACHE BOOL "" FORCE)
+            set(ZSTD_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+            add_subdirectory("\${CMAKE_SOURCE_DIR}/tools/XenosRecomp/thirdparty/zstd/build/cmake" "\${CMAKE_BINARY_DIR}/zstd")
+        endif()
 
         # Use Linux host DXC for SPIR-V Vulkan shader generation
         set(DXC_HOST_ROOT "\${CMAKE_SOURCE_DIR}/tools/XenosRecomp/thirdparty/dxc-bin")
-        set(DIRECTX_DXC_TOOL
-            "LD_LIBRARY_PATH=\${DXC_HOST_ROOT}/lib/x64"
-            "\${DXC_HOST_ROOT}/bin/x64/dxc-linux"
-            CACHE INTERNAL "Host Linux DXC compiler for Android Vulkan SPIR-V" FORCE
-        )
+        if(EXISTS "\${DXC_HOST_ROOT}/bin/x64/dxc-linux")
+            set(DIRECTX_DXC_TOOL
+                "LD_LIBRARY_PATH=\${DXC_HOST_ROOT}/lib/x64"
+                "\${DXC_HOST_ROOT}/bin/x64/dxc-linux"
+                CACHE INTERNAL "Host Linux DXC compiler for Android Vulkan SPIR-V" FORCE
+            )
+        endif()
     endif()
 endmacro()
 `;
@@ -2217,6 +2266,21 @@ function(marathon_configure_android_target TARGET_NAME)
         return()
     endif()
 
+    set(_ANDROID_PORT_SOURCES
+        "\${CMAKE_SOURCE_DIR}/MarathonRecomp/os/android/android_platform.cpp"
+        "\${CMAKE_SOURCE_DIR}/MarathonRecomp/os/android/nfd_android.cpp"
+        "\${CMAKE_SOURCE_DIR}/MarathonRecomp/os/android/curl_android_stub.cpp"
+        "\${CMAKE_SOURCE_DIR}/MarathonRecomp/os/android/android_virtual_controller.cpp"
+        "\${CMAKE_SOURCE_DIR}/MarathonRecomp/os/android/android_mod_manager.cpp"
+        "\${CMAKE_SOURCE_DIR}/MarathonRecomp/os/android/android_vulkan_scaler.cpp"
+        "\${CMAKE_SOURCE_DIR}/MarathonRecomp/os/android/android_p2_server.cpp"
+    )
+    foreach(_src IN LISTS _ANDROID_PORT_SOURCES)
+        if(EXISTS "\${_src}")
+            target_sources(\${TARGET_NAME} PRIVATE "\${_src}")
+        endif()
+    endforeach()
+
     target_include_directories(\${TARGET_NAME} PRIVATE
         "\${CMAKE_SOURCE_DIR}/MarathonRecomp/android_compat/include"
     )
@@ -2225,6 +2289,14 @@ function(marathon_configure_android_target TARGET_NAME)
         \${MARATHON_ANDROID_LIBS}
         \${MARATHON_ANDROID_FREETYPE_LIB}
     )
+
+    # Keep SDL3 JNI entrypoints exported when SDL3 is statically linked into libMarathonRecomp.so
+    if(TARGET SDL3-static)
+        target_link_options(\${TARGET_NAME} PRIVATE
+            "-Wl,--undefined=JNI_OnLoad"
+            "-Wl,--undefined=Java_org_libsdl_app_SDLActivity_nativeSetupJNI"
+        )
+    endif()
 
     set_target_properties(\${TARGET_NAME} PROPERTIES
         OUTPUT_NAME "MarathonRecomp"

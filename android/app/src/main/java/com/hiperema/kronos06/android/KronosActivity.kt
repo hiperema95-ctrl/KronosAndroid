@@ -203,7 +203,13 @@ class KronosActivity : SDLActivity() {
     }
 
     override fun getLibraries(): Array<String> {
-        return arrayOf("SDL3", "MarathonRecomp")
+        val libDir = applicationInfo?.nativeLibraryDir
+        val hasSharedSdl = libDir != null && File(libDir, "libSDL3.so").exists()
+        return if (hasSharedSdl) {
+            arrayOf("c++_shared", "SDL3", "MarathonRecomp")
+        } else {
+            arrayOf("c++_shared", "MarathonRecomp")
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

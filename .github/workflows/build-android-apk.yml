@@ -391,6 +391,7 @@ jobs:
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
             -DMARATHON_ANDROID_PORT=ON \
             -DMARATHON_RECOMP_VULKAN=ON \
+            -DPLUME_SDL3_VULKAN=ON \
             -DSDL_VULKAN=ON \
             -DSDL_HIDAPI_LIBUSB=OFF \
             -DMARATHON_HOST_XENON_RECOMP="${BIN_DIR}/XenonRecomp" \
