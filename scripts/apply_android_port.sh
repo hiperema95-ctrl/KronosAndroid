@@ -142,13 +142,35 @@ if p.exists():
 PY_CFG
 
 echo "==> [8/8] Integrazione CMake Android arm64-v8a (libMarathonRecomp.so + Host Tools + Vulkan SPIR-V)..."
-python3 - "${UPSTREAM_DIR}/CMakeLists.txt" "${UPSTREAM_DIR}/thirdparty/CMakeLists.txt" "${UPSTREAM_DIR}/MarathonRecomp/CMakeLists.txt" "${UPSTREAM_DIR}/tools/CMakeLists.txt" << 'PY_CMAKE'
+python3 - "${UPSTREAM_DIR}/CMakeLists.txt" "${UPSTREAM_DIR}/thirdparty/CMakeLists.txt" "${UPSTREAM_DIR}/MarathonRecomp/CMakeLists.txt" "${UPSTREAM_DIR}/tools/CMakeLists.txt" "${UPSTREAM_DIR}/MarathonRecompLib/CMakeLists.txt" "${UPSTREAM_DIR}/cmake/MarathonHostToolDefs.cmake" << 'PY_CMAKE'
 import re, sys, pathlib
 
 root_cmake = pathlib.Path(sys.argv[1])
 tp_cmake = pathlib.Path(sys.argv[2])
 app_cmake = pathlib.Path(sys.argv[3])
 tools_cmake = pathlib.Path(sys.argv[4])
+lib_cmake = pathlib.Path(sys.argv[5])
+host_defs_cmake = pathlib.Path(sys.argv[6])
+
+HOST_TOOL_NAMES = {"xenonrecomp", "xenosrecomp", "u8extract", "file_to_c", "xexshaderextract"}
+
+def find_call_end(src: str, open_paren_idx: int) -> int:
+    depth = 0
+    i = open_paren_idx
+    in_quote = False
+    while i < len(src):
+        ch = src[i]
+        if ch == '"' and (i == 0 or src[i - 1] != '\\'):
+            in_quote = not in_quote
+        elif not in_quote:
+            if ch == '(':
+                depth += 1
+            elif ch == ')':
+                depth -= 1
+                if depth == 0:
+                    return i + 1
+        i += 1
+    return i
 
 def wrap_cmake_calls(src: str, keywords: list[str], condition: str, only_commands: tuple[str, ...] | None = None) -> tuple[str, int]:
     """Safely wraps complete (single or multi-line) CMake calls matching keywords inside if(<condition>)...endif()."""
@@ -162,29 +184,62 @@ def wrap_cmake_calls(src: str, keywords: list[str], condition: str, only_command
         if start < pos:
             continue
         indent = m.group(1)
-        depth = 0
-        i = m.end() - 1
-        in_quote = False
-        while i < len(src):
-            ch = src[i]
-            if ch == '"' and (i == 0 or src[i - 1] != '\\'):
-                in_quote = not in_quote
-            elif not in_quote:
-                if ch == '(':
-                    depth += 1
-                elif ch == ')':
-                    depth -= 1
-                    if depth == 0:
-                        i += 1
-                        break
-            i += 1
-        stmt = src[start:i]
+        end = find_call_end(src, m.end() - 1)
+        stmt = src[start:end]
         stmt_lower = stmt.lower()
         if any(k.lower() in stmt_lower for k in keywords):
             out.append(src[pos:start])
             out.append(f"{indent}if({condition})\n{stmt}\n{indent}endif()")
-            pos = i
+            pos = end
             count += 1
+    out.append(src[pos:])
+    return "".join(out), count
+
+def guard_imported_target_calls(src: str, subdir_name: str, forwarded: list[tuple[str, str]]) -> tuple[str, int]:
+    """Guards target_* commands on Android when the target is IMPORTED (e.g. prebuilt Linux host tools), and collects host-tool definitions for Step 7b."""
+    cmds = (
+        "target_compile_definitions|target_compile_options|target_include_directories|"
+        "target_link_libraries|target_link_options|target_sources|target_precompile_headers"
+    )
+    pattern = re.compile(rf'(?im)^([ \t]*)({cmds})\s*\(')
+    out = []
+    pos = 0
+    count = 0
+    for m in pattern.finditer(src):
+        start = m.start()
+        if start < pos:
+            continue
+        indent = m.group(1)
+        open_paren = m.end() - 1
+        end = find_call_end(src, open_paren)
+        stmt = src[start:end]
+        inner = src[open_paren + 1:end - 1]
+        inner_clean = re.sub(r'(?m)#[^\n]*', '', inner).strip()
+        tokens = inner_clean.split()
+        if not tokens:
+            continue
+        target_tok = tokens[0].strip('"')
+        if not target_tok:
+            continue
+        if target_tok.lower() in HOST_TOOL_NAMES:
+            fwd_stmt = (
+                stmt.strip()
+                .replace("${CMAKE_CURRENT_SOURCE_DIR}", "${CMAKE_SOURCE_DIR}/" + subdir_name)
+                .replace("${CMAKE_CURRENT_BINARY_DIR}", "${CMAKE_BINARY_DIR}/" + subdir_name)
+            )
+            forwarded.append((target_tok, fwd_stmt))
+        out.append(src[pos:start])
+        out.append(
+            f"{indent}set(_marathon_skip_imported FALSE)\n"
+            f"{indent}if(ANDROID AND TARGET \"{target_tok}\")\n"
+            f"{indent}    get_target_property(_marathon_skip_imported \"{target_tok}\" IMPORTED)\n"
+            f"{indent}endif()\n"
+            f"{indent}if(NOT _marathon_skip_imported)\n"
+            f"{stmt}\n"
+            f"{indent}endif()"
+        )
+        pos = end
+        count += 1
     out.append(src[pos:])
     return "".join(out), count
 
@@ -200,23 +255,8 @@ def patch_tools_subdirectories(src: str) -> tuple[str, int]:
         if start < pos:
             continue
         indent = m.group(1)
-        depth = 0
-        i = m.end() - 1
-        in_quote = False
-        while i < len(src):
-            ch = src[i]
-            if ch == '"' and (i == 0 or src[i - 1] != '\\'):
-                in_quote = not in_quote
-            elif not in_quote:
-                if ch == '(':
-                    depth += 1
-                elif ch == ')':
-                    depth -= 1
-                    if depth == 0:
-                        i += 1
-                        break
-            i += 1
-        stmt = src[start:i]
+        end = find_call_end(src, m.end() - 1)
+        stmt = src[start:end]
         # Match add_subdirectory(tools), add_subdirectory("tools/u8extract"), add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/tools/...), etc.
         if re.search(r'(?i)(?:^|[(\"\s/])tools(?:[\"/\s)]|$)', stmt):
             out.append(src[pos:start])
@@ -224,7 +264,7 @@ def patch_tools_subdirectories(src: str) -> tuple[str, int]:
                 out.append(f"{indent}if(ANDROID)\n{indent}    marathon_setup_android_host_tools()\n{indent}endif()\n")
                 injected = True
             out.append(f"{indent}if(NOT ANDROID)\n{stmt}\n{indent}endif()")
-            pos = i
+            pos = end
             count += 1
     out.append(src[pos:])
     result = "".join(out)
@@ -238,22 +278,8 @@ def replace_add_executable_for_android(src: str, target_name: str) -> str:
         return src
     indent = m.group(1)
     open_paren = src.find('(', m.start())
-    depth = 0
-    i = open_paren
-    in_quote = False
-    while i < len(src):
-        ch = src[i]
-        if ch == '"' and (i == 0 or src[i - 1] != '\\'):
-            in_quote = not in_quote
-        elif not in_quote:
-            if ch == '(':
-                depth += 1
-            elif ch == ')':
-                depth -= 1
-                if depth == 0:
-                    break
-        i += 1
-    inner = src[open_paren + 1:i].strip()
+    end = find_call_end(src, open_paren)
+    inner = src[open_paren + 1:end - 1].strip()
     rest_after_name = re.sub(rf'^{re.escape(target_name)}\s*', '', inner, count=1)
     replacement = (
         f"{indent}if(ANDROID)\n"
@@ -262,7 +288,9 @@ def replace_add_executable_for_android(src: str, target_name: str) -> str:
         f"{indent}    add_executable({target_name} {rest_after_name})\n"
         f"{indent}endif()"
     )
-    return src[:m.start()] + replacement + src[i + 1:]
+    return src[:m.start()] + replacement + src[end:]
+
+forwarded_host_defs: list[tuple[str, str]] = []
 
 if root_cmake.exists():
     s = root_cmake.read_text(encoding="utf-8")
@@ -284,6 +312,11 @@ if root_cmake.exists():
                 1,
             )
         s, _ = wrap_cmake_calls(s, ["MarathonRecompLib", "MarathonRecomp"], "NOT MARATHON_ANDROID_HOST_TOOLS_ONLY", ("add_subdirectory",))
+        s += (
+            '\nif(MARATHON_ANDROID_HOST_TOOLS_ONLY AND EXISTS "${CMAKE_SOURCE_DIR}/cmake/MarathonHostToolDefs.cmake")\n'
+            '    include("${CMAKE_SOURCE_DIR}/cmake/MarathonHostToolDefs.cmake")\n'
+            'endif()\n'
+        )
         root_cmake.write_text(s, encoding="utf-8")
         print(f"Patched root CMakeLists.txt for KronosAndroid (wrapped {tools_count} tools add_subdirectory call(s)).")
 
@@ -306,6 +339,13 @@ if tp_cmake.exists():
         tp_cmake.write_text(s, encoding="utf-8")
         print(f"Patched thirdparty/CMakeLists.txt for Android static deps (wrapped {tp_wrapped} desktop dep call(s)).")
 
+if lib_cmake.exists():
+    s = lib_cmake.read_text(encoding="utf-8")
+    if "_marathon_skip_imported" not in s:
+        s, lib_guarded = guard_imported_target_calls(s, "MarathonRecompLib", forwarded_host_defs)
+        lib_cmake.write_text(s, encoding="utf-8")
+        print(f"Patched MarathonRecompLib/CMakeLists.txt (guarded {lib_guarded} target_* call(s) against IMPORTED targets).")
+
 if app_cmake.exists():
     s = app_cmake.read_text(encoding="utf-8")
     if "AndroidPortTarget.cmake" not in s:
@@ -315,10 +355,20 @@ if app_cmake.exists():
             "NOT ANDROID",
             ("find_package", "pkg_check_modules", "add_subdirectory"),
         )
+        s, app_guarded = guard_imported_target_calls(s, "MarathonRecomp", forwarded_host_defs)
         s = replace_add_executable_for_android(s, "MarathonRecomp")
         s += '\nif(ANDROID)\n    marathon_setup_android_thirdparty()\n    include("${CMAKE_SOURCE_DIR}/cmake/AndroidPortTarget.cmake")\n    marathon_configure_android_target(MarathonRecomp)\nendif()\n'
         app_cmake.write_text(s, encoding="utf-8")
-        print(f"Patched MarathonRecomp/CMakeLists.txt for Android libMarathonRecomp.so (wrapped {curl_wrapped} desktop find_package/subdir call(s)).")
+        print(f"Patched MarathonRecomp/CMakeLists.txt for Android libMarathonRecomp.so (wrapped {curl_wrapped} desktop call(s), guarded {app_guarded} target_* call(s)).")
+
+if forwarded_host_defs:
+    lines = ["# Auto-extracted host-tool target definitions from MarathonRecompLib/CMakeLists.txt for Step 7b\n"]
+    for tok, stmt in forwarded_host_defs:
+        lines.append(f'if(TARGET "{tok}")\n{stmt}\nendif()\n')
+    host_defs_cmake.write_text("".join(lines), encoding="utf-8")
+    print(f"Exported {len(forwarded_host_defs)} host-tool target definition(s) to cmake/MarathonHostToolDefs.cmake:")
+    for tok, stmt in forwarded_host_defs:
+        print(f"  -> [{tok}] {stmt.splitlines()[0]}")
 PY_CMAKE
 
 echo "==> Patch KronosAndroid Clean-Room applicata con successo!"

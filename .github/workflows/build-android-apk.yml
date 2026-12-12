@@ -192,7 +192,10 @@ jobs:
 
           TOOLS_HASH="$({
             echo "${{ steps.upstream.outputs.sha }}"
-            git -C MarathonRecomp-Upstream diff -- tools/ CMakeLists.txt
+            git -C MarathonRecomp-Upstream diff -- tools/ CMakeLists.txt MarathonRecompLib/CMakeLists.txt
+            if [ -f MarathonRecomp-Upstream/cmake/MarathonHostToolDefs.cmake ]; then
+              cat MarathonRecomp-Upstream/cmake/MarathonHostToolDefs.cmake
+            fi
           } | sha256sum | awk '{print substr($1,1,16)}')"
           echo "tools_hash=${TOOLS_HASH}" >> "${GITHUB_OUTPUT}"
 
@@ -202,7 +205,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}/android-deps/host-tools-bin
-          key: android-host-tools-v1-${{ steps.apply_patch.outputs.tools_hash }}
+          key: android-host-tools-v2-${{ steps.apply_patch.outputs.tools_hash }}
 
       - name: 7b. Compila Host Tools nativi Linux (XenonRecomp / XenosRecomp SPIR-V)
         if: ${{ steps.cache_host_tools.outputs.cache-hit != 'true' }}
@@ -391,7 +394,6 @@ jobs:
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
             -DMARATHON_ANDROID_PORT=ON \
             -DMARATHON_RECOMP_VULKAN=ON \
-            -DPLUME_SDL3_VULKAN=ON \
             -DSDL_VULKAN=ON \
             -DSDL_HIDAPI_LIBUSB=OFF \
             -DMARATHON_HOST_XENON_RECOMP="${BIN_DIR}/XenonRecomp" \
