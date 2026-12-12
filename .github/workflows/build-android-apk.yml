@@ -216,6 +216,7 @@ jobs:
             -DCMAKE_C_COMPILER=clang \
             -DCMAKE_CXX_COMPILER=clang++ \
             -DMARATHON_ANDROID_HOST_TOOLS_ONLY=ON \
+            -DSDL_UNIX_CONSOLE_BUILD=ON \
             -DSDL_X11=OFF \
             -DSDL_X11_XSCRNSAVER=OFF \
             -DSDL_WAYLAND=OFF \
