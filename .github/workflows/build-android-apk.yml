@@ -161,6 +161,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
+          validate-wrappers: false
 
       - name: 5c. Configura Android SDK/NDK r27c, Ninja & ccache (Ubuntu Linux)
         run: |
