@@ -88,10 +88,10 @@ jobs:
 
       - name: 4. Fetch Effimero Private Build Inputs (da GitHub Secrets, mai committati)
         env:
-          SECRET_ARCHIVE_URL: ${{ secrets.GAME_FILES_ARCHIVE_URL }}
-          SECRET_XEX_URL: ${{ secrets.DEFAULT_XEX_URL }}
-          SECRET_SHADER_URL: ${{ secrets.SHADER_ARC_URL }}
-          SECRET_SHADER_LT_URL: ${{ secrets.SHADER_LT_ARC_URL }}
+          SECRET_ARCHIVE_URL: ${{ secrets.GAME_FILES_ARCHIVE_URL || vars.GAME_FILES_ARCHIVE_URL }}
+          SECRET_XEX_URL: ${{ secrets.DEFAULT_XEX_URL || vars.DEFAULT_XEX_URL }}
+          SECRET_SHADER_URL: ${{ secrets.SHADER_ARC_URL || vars.SHADER_ARC_URL }}
+          SECRET_SHADER_LT_URL: ${{ secrets.SHADER_LT_ARC_URL || vars.SHADER_LT_ARC_URL }}
         run: |
           download_ephemeral() {
             local RAW_URL="$1"
@@ -146,21 +146,39 @@ jobs:
             download_ephemeral "${SECRET_SHADER_URL}" "${PRIVATE_DIR}/shader.arc"
             download_ephemeral "${SECRET_SHADER_LT_URL}" "${PRIVATE_DIR}/shader_lt.arc"
           else
-            echo "::error::Configura il GitHub Secret GAME_FILES_ARCHIVE_URL (zip con default.xex, shader.arc, shader_lt.arc) oppure i 3 secret individuali!"
+            echo "::error::Secret mancante in questo repository! Vai su GitHub -> Settings -> Secrets and variables -> Actions -> New repository secret e aggiungi GAME_FILES_ARCHIVE_URL (link al .zip con default.xex, shader.arc e shader_lt.arc) oppure i 3 secret individuali DEFAULT_XEX_URL, SHADER_ARC_URL, SHADER_LT_ARC_URL."
             exit 1
           fi
           ls -lh "${PRIVATE_DIR}/default.xex" "${PRIVATE_DIR}/shader.arc" "${PRIVATE_DIR}/shader_lt.arc"
 
-      - name: 5. Configura JDK 17, Android SDK/NDK r27c, Ninja & ccache (Ubuntu Linux)
+      - name: 5a. Configura JDK 17 & Gradle 8.9
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: 5b. Setup Gradle 8.9 (richiesto da AGP 8.7.3)
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: 5c. Configura Android SDK/NDK r27c, Ninja & ccache (Ubuntu Linux)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq clang lld cmake ninja-build ccache pkg-config nasm yasm python3 file zip unzip imagemagick
-          yes | "${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" \
+          sudo apt-get install -y -qq clang lld cmake ninja-build ccache pkg-config nasm yasm python3 file zip unzip imagemagick \
+            libfreetype-dev libcurl4-openssl-dev libgtk-3-dev libvulkan-dev zlib1g-dev \
+            libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev \
+            libx11-dev libxext-dev libxrandr-dev libxi-dev libxfixes-dev libxcursor-dev libxkbcommon-dev libwayland-dev libasound2-dev libpulse-dev libdbus-1-dev libgl-dev
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          yes | "${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" \
             "platforms;android-35" \
             "build-tools;35.0.0" \
-            "ndk;${ANDROID_NDK_VERSION}" >/dev/null
-          echo "ANDROID_NDK_HOME=${ANDROID_SDK_ROOT}/ndk/${ANDROID_NDK_VERSION}" >> "${GITHUB_ENV}"
-          echo "==> NDK pronto: ${ANDROID_SDK_ROOT}/ndk/${ANDROID_NDK_VERSION}"
+            "ndk;${ANDROID_NDK_VERSION}" >/dev/null || true
+          test -d "${SDK_ROOT}/ndk/${ANDROID_NDK_VERSION}"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> "${GITHUB_ENV}"
+          echo "ANDROID_SDK_ROOT=${SDK_ROOT}" >> "${GITHUB_ENV}"
+          echo "ANDROID_NDK_HOME=${SDK_ROOT}/ndk/${ANDROID_NDK_VERSION}" >> "${GITHUB_ENV}"
+          echo "==> NDK pronto: ${SDK_ROOT}/ndk/${ANDROID_NDK_VERSION}"
 
       - name: 6. Applica Patch Clean-Room Android su MarathonRecomp v1.0.0
         id: apply_patch
@@ -231,6 +249,7 @@ jobs:
           tar -xzf /tmp/freetype.tar.gz -C "${GITHUB_WORKSPACE}/android-deps/freetype-src" --strip-components=1
 
           cmake -S "${GITHUB_WORKSPACE}/android-deps/freetype-src" -B "${GITHUB_WORKSPACE}/android-deps/freetype-build" -G Ninja \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
             -DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake" \
             -DANDROID_ABI=arm64-v8a \
             -DANDROID_PLATFORM="android-${ANDROID_MIN_SDK}" \
@@ -341,6 +360,7 @@ jobs:
           BIN_DIR="${GITHUB_WORKSPACE}/android-deps/host-tools-bin"
 
           cmake -S . -B "${GITHUB_WORKSPACE}/build-android" -G Ninja \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
             -DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake" \
             -DANDROID_ABI=arm64-v8a \
             -DANDROID_PLATFORM="android-${ANDROID_MIN_SDK}" \
@@ -362,19 +382,40 @@ jobs:
 
           cmake --build "${GITHUB_WORKSPACE}/build-android" --target MarathonRecomp --parallel
 
-      - name: 10. Assembla & Firma KronosAndroid APK (Gradle 8.7 + arm64-v8a jniLibs)
+      - name: 10. Assembla & Firma KronosAndroid APK (Gradle 8.9 + arm64-v8a jniLibs)
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
           # Rimuovi i file privati dalla VM prima del packaging APK
           rm -rf "${GITHUB_WORKSPACE}/MarathonRecomp-Upstream/MarathonRecompLib/private"
 
-          JNI_DIR="${GITHUB_WORKSPACE}/android-port/android/app/src/main/jniLibs/arm64-v8a"
+          APP_DIR="${GITHUB_WORKSPACE}/android-port/android/app"
+          JNI_DIR="${APP_DIR}/src/main/jniLibs/arm64-v8a"
           mkdir -p "${JNI_DIR}"
           cp "${GITHUB_WORKSPACE}/build-android/jniLibs/arm64-v8a/libMarathonRecomp.so" "${JNI_DIR}/"
           cp "${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" "${JNI_DIR}/"
           SDL_SO="$(find "${GITHUB_WORKSPACE}/build-android" -name 'libSDL3.so' | head -n 1)"
           if [ -n "${SDL_SO}" ]; then cp "${SDL_SO}" "${JNI_DIR}/"; fi
+
+          # Copia classi Java di SDL3 (org.libsdl.app.SDLActivity) dal submodule upstream
+          SDL_JAVA_SRC="$(find "${GITHUB_WORKSPACE}/MarathonRecomp-Upstream" -type d -path '*/android-project/app/src/main/java/org/libsdl/app' | head -n 1)"
+          if [ -n "${SDL_JAVA_SRC}" ]; then
+            mkdir -p "${APP_DIR}/src/main/java/org/libsdl/app"
+            cp -r "${SDL_JAVA_SRC}/." "${APP_DIR}/src/main/java/org/libsdl/app/"
+          fi
+
+          # Genera icone launcher mipmap da android/AppIcon.jpg
+          ICON_SRC="${GITHUB_WORKSPACE}/android-port/android/AppIcon.jpg"
+          if [ -f "${ICON_SRC}" ]; then
+            for SPEC in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+              DENSITY="${SPEC%%:*}"
+              SIZE="${SPEC##*:}"
+              OUT_DIR="${APP_DIR}/src/main/res/mipmap-${DENSITY}"
+              mkdir -p "${OUT_DIR}"
+              convert "${ICON_SRC}" -resize "${SIZE}x${SIZE}!" "${OUT_DIR}/ic_launcher.png"
+              cp "${OUT_DIR}/ic_launcher.png" "${OUT_DIR}/ic_launcher_round.png"
+            done
+          fi
 
           if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ]; then
             echo "${ANDROID_KEYSTORE_BASE64}" | base64 -d > /tmp/kronos-release.keystore

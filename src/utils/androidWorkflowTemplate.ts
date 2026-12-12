@@ -92,10 +92,10 @@ export function generateBuildWorkflowYaml(p: AndroidWorkflowTemplateParams): str
   const secretSection =
     p.secretMode === 'single-archive'
       ? `        env:
-          SECRET_ARCHIVE_URL: \${{ secrets.GAME_FILES_ARCHIVE_URL }}
-          SECRET_XEX_URL: \${{ secrets.DEFAULT_XEX_URL }}
-          SECRET_SHADER_URL: \${{ secrets.SHADER_ARC_URL }}
-          SECRET_SHADER_LT_URL: \${{ secrets.SHADER_LT_ARC_URL }}
+          SECRET_ARCHIVE_URL: \${{ secrets.GAME_FILES_ARCHIVE_URL || vars.GAME_FILES_ARCHIVE_URL }}
+          SECRET_XEX_URL: \${{ secrets.DEFAULT_XEX_URL || vars.DEFAULT_XEX_URL }}
+          SECRET_SHADER_URL: \${{ secrets.SHADER_ARC_URL || vars.SHADER_ARC_URL }}
+          SECRET_SHADER_LT_URL: \${{ secrets.SHADER_LT_ARC_URL || vars.SHADER_LT_ARC_URL }}
         run: |
 ${driveHelper}
           PRIVATE_DIR="\${GITHUB_WORKSPACE}/MarathonRecomp-Upstream/MarathonRecompLib/private"
@@ -130,15 +130,15 @@ ${driveHelper}
             download_ephemeral "\${SECRET_SHADER_URL}" "\${PRIVATE_DIR}/shader.arc"
             download_ephemeral "\${SECRET_SHADER_LT_URL}" "\${PRIVATE_DIR}/shader_lt.arc"
           else
-            echo "::error::Configura il GitHub Secret GAME_FILES_ARCHIVE_URL (zip con default.xex, shader.arc, shader_lt.arc) oppure i 3 secret individuali!"
+            echo "::error::Secret mancante in questo repository! Vai su GitHub -> Settings -> Secrets and variables -> Actions -> New repository secret e aggiungi GAME_FILES_ARCHIVE_URL (link al .zip con default.xex, shader.arc e shader_lt.arc) oppure i 3 secret individuali DEFAULT_XEX_URL, SHADER_ARC_URL, SHADER_LT_ARC_URL."
             exit 1
           fi
           ls -lh "\${PRIVATE_DIR}/default.xex" "\${PRIVATE_DIR}/shader.arc" "\${PRIVATE_DIR}/shader_lt.arc"`
       : `        env:
-          SECRET_XEX_URL: \${{ secrets.DEFAULT_XEX_URL }}
-          SECRET_SHADER_URL: \${{ secrets.SHADER_ARC_URL }}
-          SECRET_SHADER_LT_URL: \${{ secrets.SHADER_LT_ARC_URL }}
-          SECRET_ARCHIVE_URL: \${{ secrets.GAME_FILES_ARCHIVE_URL }}
+          SECRET_XEX_URL: \${{ secrets.DEFAULT_XEX_URL || vars.DEFAULT_XEX_URL }}
+          SECRET_SHADER_URL: \${{ secrets.SHADER_ARC_URL || vars.SHADER_ARC_URL }}
+          SECRET_SHADER_LT_URL: \${{ secrets.SHADER_LT_ARC_URL || vars.SHADER_LT_ARC_URL }}
+          SECRET_ARCHIVE_URL: \${{ secrets.GAME_FILES_ARCHIVE_URL || vars.GAME_FILES_ARCHIVE_URL }}
         run: |
 ${driveHelper}
           PRIVATE_DIR="\${GITHUB_WORKSPACE}/MarathonRecomp-Upstream/MarathonRecompLib/private"
@@ -161,7 +161,7 @@ ${driveHelper}
             done
             rm -rf "\${TMP_DL}"
           else
-            echo "::error::Imposta i GitHub Secrets DEFAULT_XEX_URL, SHADER_ARC_URL e SHADER_LT_ARC_URL!"
+            echo "::error::Secret mancanti in questo repository! Vai su GitHub -> Settings -> Secrets and variables -> Actions -> New repository secret e imposta DEFAULT_XEX_URL, SHADER_ARC_URL e SHADER_LT_ARC_URL (oppure GAME_FILES_ARCHIVE_URL)."
             exit 1
           fi
           ls -lh "\${PRIVATE_DIR}/default.xex" "\${PRIVATE_DIR}/shader.arc" "\${PRIVATE_DIR}/shader_lt.arc"`;
@@ -265,16 +265,34 @@ jobs:
       - name: 4. Fetch Effimero Private Build Inputs (da GitHub Secrets, mai committati)
 ${secretSection}
 
-      - name: 5. Configura JDK 17, Android SDK/NDK r27c, Ninja & ccache (Ubuntu Linux)
+      - name: 5a. Configura JDK 17 & Gradle 8.9
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: 5b. Setup Gradle 8.9 (richiesto da AGP 8.7.3)
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: 5c. Configura Android SDK/NDK r27c, Ninja & ccache (Ubuntu Linux)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq clang lld cmake ninja-build ccache pkg-config nasm yasm python3 file zip unzip imagemagick
-          yes | "\${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" \\
+          sudo apt-get install -y -qq clang lld cmake ninja-build ccache pkg-config nasm yasm python3 file zip unzip imagemagick \\
+            libfreetype-dev libcurl4-openssl-dev libgtk-3-dev libvulkan-dev zlib1g-dev \\
+            libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev \\
+            libx11-dev libxext-dev libxrandr-dev libxi-dev libxfixes-dev libxcursor-dev libxkbcommon-dev libwayland-dev libasound2-dev libpulse-dev libdbus-1-dev libgl-dev
+          SDK_ROOT="\${ANDROID_HOME:-\${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          yes | "\${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" \\
             "platforms;android-35" \\
             "build-tools;35.0.0" \\
-            "ndk;\${ANDROID_NDK_VERSION}" >/dev/null
-          echo "ANDROID_NDK_HOME=\${ANDROID_SDK_ROOT}/ndk/\${ANDROID_NDK_VERSION}" >> "\${GITHUB_ENV}"
-          echo "==> NDK pronto: \${ANDROID_SDK_ROOT}/ndk/\${ANDROID_NDK_VERSION}"
+            "ndk;\${ANDROID_NDK_VERSION}" >/dev/null || true
+          test -d "\${SDK_ROOT}/ndk/\${ANDROID_NDK_VERSION}"
+          echo "ANDROID_HOME=\${SDK_ROOT}" >> "\${GITHUB_ENV}"
+          echo "ANDROID_SDK_ROOT=\${SDK_ROOT}" >> "\${GITHUB_ENV}"
+          echo "ANDROID_NDK_HOME=\${SDK_ROOT}/ndk/\${ANDROID_NDK_VERSION}" >> "\${GITHUB_ENV}"
+          echo "==> NDK pronto: \${SDK_ROOT}/ndk/\${ANDROID_NDK_VERSION}"
 
       - name: 6. Applica Patch Clean-Room Android su MarathonRecomp v1.0.0
         id: apply_patch
@@ -345,6 +363,7 @@ ${secretSection}
           tar -xzf /tmp/freetype.tar.gz -C "\${GITHUB_WORKSPACE}/android-deps/freetype-src" --strip-components=1
 
           cmake -S "\${GITHUB_WORKSPACE}/android-deps/freetype-src" -B "\${GITHUB_WORKSPACE}/android-deps/freetype-build" -G Ninja \\
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \\
             -DCMAKE_TOOLCHAIN_FILE="\${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake" \\
             -DANDROID_ABI=arm64-v8a \\
             -DANDROID_PLATFORM="android-\${ANDROID_MIN_SDK}" \\
@@ -455,6 +474,7 @@ ${secretSection}
           BIN_DIR="\${GITHUB_WORKSPACE}/android-deps/host-tools-bin"
 
           cmake -S . -B "\${GITHUB_WORKSPACE}/build-android" -G Ninja \\
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \\
             -DCMAKE_TOOLCHAIN_FILE="\${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake" \\
             -DANDROID_ABI=arm64-v8a \\
             -DANDROID_PLATFORM="android-\${ANDROID_MIN_SDK}" \\
@@ -476,19 +496,40 @@ ${secretSection}
 
           cmake --build "\${GITHUB_WORKSPACE}/build-android" --target MarathonRecomp --parallel
 
-      - name: 10. Assembla & Firma ${p.appName} APK (Gradle 8.7 + arm64-v8a jniLibs)
+      - name: 10. Assembla & Firma ${p.appName} APK (Gradle 8.9 + arm64-v8a jniLibs)
         env:
 ${keystoreEnv}
         run: |
           # Rimuovi i file privati dalla VM prima del packaging APK
           rm -rf "\${GITHUB_WORKSPACE}/MarathonRecomp-Upstream/MarathonRecompLib/private"
 
-          JNI_DIR="\${GITHUB_WORKSPACE}/android-port/android/app/src/main/jniLibs/arm64-v8a"
+          APP_DIR="\${GITHUB_WORKSPACE}/android-port/android/app"
+          JNI_DIR="\${APP_DIR}/src/main/jniLibs/arm64-v8a"
           mkdir -p "\${JNI_DIR}"
           cp "\${GITHUB_WORKSPACE}/build-android/jniLibs/arm64-v8a/libMarathonRecomp.so" "\${JNI_DIR}/"
           cp "\${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" "\${JNI_DIR}/"
           SDL_SO="$(find "\${GITHUB_WORKSPACE}/build-android" -name 'libSDL3.so' | head -n 1)"
           if [ -n "\${SDL_SO}" ]; then cp "\${SDL_SO}" "\${JNI_DIR}/"; fi
+
+          # Copia classi Java di SDL3 (org.libsdl.app.SDLActivity) dal submodule upstream
+          SDL_JAVA_SRC="$(find "\${GITHUB_WORKSPACE}/MarathonRecomp-Upstream" -type d -path '*/android-project/app/src/main/java/org/libsdl/app' | head -n 1)"
+          if [ -n "\${SDL_JAVA_SRC}" ]; then
+            mkdir -p "\${APP_DIR}/src/main/java/org/libsdl/app"
+            cp -r "\${SDL_JAVA_SRC}/." "\${APP_DIR}/src/main/java/org/libsdl/app/"
+          fi
+
+          # Genera icone launcher mipmap da android/AppIcon.jpg
+          ICON_SRC="\${GITHUB_WORKSPACE}/android-port/android/AppIcon.jpg"
+          if [ -f "\${ICON_SRC}" ]; then
+            for SPEC in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+              DENSITY="\${SPEC%%:*}"
+              SIZE="\${SPEC##*:}"
+              OUT_DIR="\${APP_DIR}/src/main/res/mipmap-\${DENSITY}"
+              mkdir -p "\${OUT_DIR}"
+              convert "\${ICON_SRC}" -resize "\${SIZE}x\${SIZE}!" "\${OUT_DIR}/ic_launcher.png"
+              cp "\${OUT_DIR}/ic_launcher.png" "\${OUT_DIR}/ic_launcher_round.png"
+            done
+          fi
 
           if [ -n "\${ANDROID_KEYSTORE_BASE64:-}" ]; then
             echo "\${ANDROID_KEYSTORE_BASE64}" | base64 -d > /tmp/kronos-release.keystore
@@ -658,31 +699,118 @@ PY_CFG
 
 echo "==> [8/8] Integrazione CMake Android arm64-v8a (libMarathonRecomp.so + Host Tools + Vulkan SPIR-V)..."
 python3 - "\${UPSTREAM_DIR}/CMakeLists.txt" "\${UPSTREAM_DIR}/thirdparty/CMakeLists.txt" "\${UPSTREAM_DIR}/MarathonRecomp/CMakeLists.txt" << 'PY_CMAKE'
-import sys, pathlib
+import re, sys, pathlib
 
 root_cmake = pathlib.Path(sys.argv[1])
 tp_cmake = pathlib.Path(sys.argv[2])
 app_cmake = pathlib.Path(sys.argv[3])
 
+def wrap_cmake_calls(src: str, keywords: list[str], condition: str) -> str:
+    """Safely wraps complete (single or multi-line) CMake calls matching keywords inside if(<condition>)...endif()."""
+    pattern = re.compile(r'(?im)^([ \\t]*)(add_subdirectory|find_package|pkg_check_modules)\\s*\\(')
+    out = []
+    pos = 0
+    for m in pattern.finditer(src):
+        start = m.start()
+        if start < pos:
+            continue
+        indent = m.group(1)
+        depth = 0
+        i = m.end() - 1
+        in_quote = False
+        while i < len(src):
+            ch = src[i]
+            if ch == '"' and (i == 0 or src[i - 1] != '\\\\'):
+                in_quote = not in_quote
+            elif not in_quote:
+                if ch == '(':
+                    depth += 1
+                elif ch == ')':
+                    depth -= 1
+                    if depth == 0:
+                        i += 1
+                        break
+            i += 1
+        stmt = src[start:i]
+        stmt_lower = stmt.lower()
+        if any(k.lower() in stmt_lower for k in keywords):
+            out.append(src[pos:start])
+            out.append(f"{indent}if({condition})\\n{stmt}\\n{indent}endif()")
+            pos = i
+    out.append(src[pos:])
+    return "".join(out)
+
+def replace_add_executable_for_android(src: str, target_name: str) -> str:
+    """Replaces add_executable(<target> ...) with syntactically valid if(ANDROID) add_library(... SHARED ...) else() add_executable(...) endif()."""
+    pattern = re.compile(rf'(?m)^([ \\t]*)add_executable\\s*\\(\\s*{re.escape(target_name)}\\b')
+    m = pattern.search(src)
+    if not m:
+        return src
+    indent = m.group(1)
+    open_paren = src.find('(', m.start())
+    depth = 0
+    i = open_paren
+    in_quote = False
+    while i < len(src):
+        ch = src[i]
+        if ch == '"' and (i == 0 or src[i - 1] != '\\\\'):
+            in_quote = not in_quote
+        elif not in_quote:
+            if ch == '(':
+                depth += 1
+            elif ch == ')':
+                depth -= 1
+                if depth == 0:
+                    break
+        i += 1
+    inner = src[open_paren + 1:i].strip()
+    rest_after_name = re.sub(rf'^{re.escape(target_name)}\\s*', '', inner, count=1)
+    replacement = (
+        f"{indent}if(ANDROID)\\n"
+        f"{indent}    add_library({target_name} SHARED {rest_after_name})\\n"
+        f"{indent}else()\\n"
+        f"{indent}    add_executable({target_name} {rest_after_name})\\n"
+        f"{indent}endif()"
+    )
+    return src[:m.start()] + replacement + src[i + 1:]
+
 if root_cmake.exists():
     s = root_cmake.read_text(encoding="utf-8")
     if "MarathonRecompAndroid.cmake" not in s:
-        s = 'include("\${CMAKE_SOURCE_DIR}/cmake/MarathonRecompAndroid.cmake")\\n' + s
-        s = s.replace("add_subdirectory(tools)", "if(ANDROID)\\n    marathon_setup_android_host_tools()\\nelse()\\n    add_subdirectory(tools)\\nendif()")
+        inject_block = (
+            '\\noption(MARATHON_ANDROID_HOST_TOOLS_ONLY "Build only native Linux host tools" OFF)\\n'
+            'include("\${CMAKE_SOURCE_DIR}/cmake/MarathonRecompAndroid.cmake")\\n'
+        )
+        proj_match = re.search(r'(?im)^[ \\t]*project\\s*\\([^)]*\\)', s)
+        if proj_match:
+            s = s[:proj_match.end()] + inject_block + s[proj_match.end():]
+        else:
+            s = inject_block + s
+        s = re.sub(
+            r'(?m)^([ \\t]*)add_subdirectory\\s*\\(\\s*"?tools"?\\s*\\)',
+            r'\\1if(ANDROID)\\n\\1    marathon_setup_android_host_tools()\\n\\1else()\\n\\1    add_subdirectory(tools)\\n\\1endif()',
+            s
+        )
+        s = wrap_cmake_calls(s, ["MarathonRecompLib", "MarathonRecomp"], "NOT MARATHON_ANDROID_HOST_TOOLS_ONLY")
         root_cmake.write_text(s, encoding="utf-8")
-        print("Patched root CMakeLists.txt for KronosAndroid.")
+        print("Patched root CMakeLists.txt for KronosAndroid (Android + HostToolsOnly).")
 
 if tp_cmake.exists():
     s = tp_cmake.read_text(encoding="utf-8")
     if "marathon_setup_android_thirdparty" not in s:
+        s = wrap_cmake_calls(
+            s,
+            ["nativefiledialog", "nfd", "ffmpeg", "curl", "discord"],
+            "NOT ANDROID",
+        )
         s = "if(ANDROID)\\n    marathon_setup_android_thirdparty()\\nendif()\\n" + s
         tp_cmake.write_text(s, encoding="utf-8")
-        print("Patched thirdparty/CMakeLists.txt for Android static FreeType/FFmpeg/SAF NFD.")
+        print("Patched thirdparty/CMakeLists.txt for Android static deps.")
 
 if app_cmake.exists():
     s = app_cmake.read_text(encoding="utf-8")
     if "AndroidPortTarget.cmake" not in s:
-        s = s.replace("add_executable(MarathonRecomp", "if(ANDROID)\\n    add_library(MarathonRecomp SHARED\\nelse()\\n    add_executable(MarathonRecomp\\nendif()")
+        s = replace_add_executable_for_android(s, "MarathonRecomp")
         s += '\\nif(ANDROID)\\n    include("\${CMAKE_SOURCE_DIR}/cmake/AndroidPortTarget.cmake")\\n    marathon_configure_android_target(MarathonRecomp)\\nendif()\\n'
         app_cmake.write_text(s, encoding="utf-8")
         print("Patched MarathonRecomp/CMakeLists.txt to emit libMarathonRecomp.so on Android.")

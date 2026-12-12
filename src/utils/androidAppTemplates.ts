@@ -20,11 +20,9 @@ export interface KronosAndroidTemplateParams {
 }
 
 export function generateAndroidManifestXml(p: KronosAndroidTemplateParams): string {
-  const packagePath = p.applicationId;
   return `<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="${packagePath}">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Hardware requirements: 64-bit ARMv8 + Vulkan 1.1+ -->
     <uses-feature android:name="android.hardware.vulkan.level" android:version="1" android:required="true" />
@@ -92,7 +90,7 @@ ${p.enableDirectXisoImport ? `
         <!-- FileProvider for 10-second compact diagnostic LOG sharing via native Android Share Sheet -->
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="${packagePath}.fileprovider"
+            android:authorities="${p.applicationId}.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
