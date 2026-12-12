@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-files-path name="marathon_root" path="MarathonRecomp/" />
+    <external-files-path name="marathon_logs" path="MarathonRecomp/Logs/" />
+    <files-path name="internal_logs" path="MarathonRecomp/Logs/" />
+    <cache-path name="shared_cache" path="." />
+</paths>

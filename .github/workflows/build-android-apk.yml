@@ -1,0 +1,397 @@
+name: Build KronosAndroid v1.0.0 Android APK
+run-name: KronosAndroid v1.0.0 Android arm64-v8a (build #${{ github.run_number }})
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "android/**"
+      - "scripts/**"
+      - "cmake/**"
+      - ".github/workflows/build-android-apk.yml"
+  workflow_dispatch:
+    inputs:
+      build_configuration:
+        description: "CMake build configuration"
+        required: false
+        default: "Release"
+        type: choice
+        options:
+          - Release
+          - RelWithDebInfo
+      upstream_ref:
+        description: "Commit SHA, branch o tag di sonicnext-dev/MarathonRecomp"
+        required: false
+        default: "048de7b788f575286277352c7c51b337dc24a68c"
+        type: string
+      clean_cache:
+        description: "Forza rebuild pulito senza cache (FreeType/FFmpeg/HostTools/ccache)"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ANDROID_MIN_SDK: "29"
+  ANDROID_ABI: "arm64-v8a"
+  ANDROID_NDK_VERSION: "27.2.12479018"
+  FREETYPE_VERSION: "2.13.3"
+  FFMPEG_VERSION: "7.1"
+  APP_DISPLAY_NAME: "KronosAndroid"
+  APP_ID: "com.hiperema.kronos06.android"
+  APP_VERSION: "1.0.0"
+  CCACHE_DIR: ${{ github.workspace }}/.ccache
+  CCACHE_MAXSIZE: "2G"
+  CCACHE_COMPRESS: "1"
+
+jobs:
+  build-android-apk:
+    name: Cross-Compile Android arm64-v8a (.apk)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: 1. Checkout Clean-Room Android Port Overlay
+        uses: actions/checkout@v4
+        with:
+          path: android-port
+
+      - name: 2. Audit Sicurezza Repo Pubblico (Zero Copyrighted Binaries)
+        run: |
+          echo "==> Verifica assenza di binari Xbox 360 / SEGA nel repository pubblico..."
+          FORBIDDEN="$(find android-port -maxdepth 6 \( -iname '*.xex' -o -iname '*.xbe' -o -iname '*.iso' -o -iname '*.xiso' -o -iname 'shader.arc' -o -iname 'shader_lt.arc' \) -not -path '*/.git/*')"
+          if [ -n "${FORBIDDEN}" ]; then
+            echo "::error::Trovati file binari protetti da copyright nel repository pubblico:"
+            echo "${FORBIDDEN}"
+            exit 1
+          fi
+          echo "OK: Repository 100% pulito (zero file binari protetti)."
+
+      - name: 3. Clone Upstream sonicnext-dev/MarathonRecomp (v1.0.0 + Submodules)
+        id: upstream
+        run: |
+          REF="${{ inputs.upstream_ref || '048de7b788f575286277352c7c51b337dc24a68c' }}"
+          git init MarathonRecomp-Upstream
+          git -C MarathonRecomp-Upstream remote add origin "https://github.com/sonicnext-dev/MarathonRecomp.git"
+          git -C MarathonRecomp-Upstream fetch --depth 1 origin "${REF}"
+          git -C MarathonRecomp-Upstream checkout --detach FETCH_HEAD
+          git -C MarathonRecomp-Upstream submodule update --init --recursive --depth 1 || \
+            git -C MarathonRecomp-Upstream submodule update --init --recursive
+          cd MarathonRecomp-Upstream
+          echo "sha=$(git rev-parse --short=12 HEAD)" >> "${GITHUB_OUTPUT}"
+          git log -1 --oneline
+
+      - name: 4. Fetch Effimero Private Build Inputs (da GitHub Secrets, mai committati)
+        env:
+          SECRET_ARCHIVE_URL: ${{ secrets.GAME_FILES_ARCHIVE_URL }}
+          SECRET_XEX_URL: ${{ secrets.DEFAULT_XEX_URL }}
+          SECRET_SHADER_URL: ${{ secrets.SHADER_ARC_URL }}
+          SECRET_SHADER_LT_URL: ${{ secrets.SHADER_LT_ARC_URL }}
+        run: |
+          download_ephemeral() {
+            local RAW_URL="$1"
+            local OUT_FILE="$2"
+            local DL_URL="${RAW_URL}"
+            if echo "${RAW_URL}" | grep -qE "drive\.google\.com|drive\.usercontent\.google\.com"; then
+              local GID=""
+              GID="$(echo "${RAW_URL}" | sed -nE 's#.*drive\.google\.com/file/d/([a-zA-Z0-9_-]+).*#\1#p')"
+              if [ -z "${GID}" ]; then
+                GID="$(echo "${RAW_URL}" | sed -nE 's#.*[?&]id=([a-zA-Z0-9_-]+).*#\1#p')"
+              fi
+              if [ -n "${GID}" ]; then
+                DL_URL="https://drive.usercontent.google.com/download?id=${GID}&export=download&confirm=t"
+                echo "==> Rilevato link Google Drive: normalizzato a download diretto (confirm=t)."
+              fi
+            fi
+            curl -fSL --retry 4 --retry-delay 3 --connect-timeout 20 --max-time 240 -A "Mozilla/5.0" "${DL_URL}" -o "${OUT_FILE}"
+            if file "${OUT_FILE}" | grep -qi "HTML"; then
+              echo "::error::Il link ha restituito una pagina HTML invece del file! Su Google Drive imposta Condividi -> 'Chiunque abbia il link' (Visualizzatore)."
+              exit 1
+            fi
+          }
+          PRIVATE_DIR="${GITHUB_WORKSPACE}/MarathonRecomp-Upstream/MarathonRecompLib/private"
+          mkdir -p "${PRIVATE_DIR}"
+          TMP_DL="${RUNNER_TEMP}/ephemeral-game-inputs"
+          mkdir -p "${TMP_DL}"
+
+          if [ -n "${SECRET_ARCHIVE_URL}" ]; then
+            echo "==> Download effimero archivio privato da GitHub Secret GAME_FILES_ARCHIVE_URL..."
+            download_ephemeral "${SECRET_ARCHIVE_URL}" "${TMP_DL}/inputs.archive"
+            if file "${TMP_DL}/inputs.archive" | grep -qi "zip"; then
+              unzip -o "${TMP_DL}/inputs.archive" -d "${TMP_DL}/extracted"
+            elif file "${TMP_DL}/inputs.archive" | grep -qiE "tar|gzip|xz|bzip2"; then
+              mkdir -p "${TMP_DL}/extracted"
+              tar -xf "${TMP_DL}/inputs.archive" -C "${TMP_DL}/extracted"
+            else
+              echo "::error::Archivio non riconosciuto. Carica un .zip o .tar.gz contenente default.xex, shader.arc e shader_lt.arc."
+              exit 1
+            fi
+            for REQ in default.xex shader.arc shader_lt.arc; do
+              FOUND="$(find "${TMP_DL}/extracted" -iname "${REQ}" -type f | head -n 1)"
+              if [ -z "${FOUND}" ]; then
+                echo "::error::File richiesto ${REQ} mancante nell'archivio privato!"
+                exit 1
+              fi
+              cp "${FOUND}" "${PRIVATE_DIR}/${REQ}"
+            done
+            rm -rf "${TMP_DL}"
+          elif [ -n "${SECRET_XEX_URL}" ] && [ -n "${SECRET_SHADER_URL}" ] && [ -n "${SECRET_SHADER_LT_URL}" ]; then
+            echo "==> Download effimero da singoli GitHub Secrets (DEFAULT_XEX_URL, SHADER_ARC_URL, SHADER_LT_ARC_URL)..."
+            download_ephemeral "${SECRET_XEX_URL}" "${PRIVATE_DIR}/default.xex"
+            download_ephemeral "${SECRET_SHADER_URL}" "${PRIVATE_DIR}/shader.arc"
+            download_ephemeral "${SECRET_SHADER_LT_URL}" "${PRIVATE_DIR}/shader_lt.arc"
+          else
+            echo "::error::Configura il GitHub Secret GAME_FILES_ARCHIVE_URL (zip con default.xex, shader.arc, shader_lt.arc) oppure i 3 secret individuali!"
+            exit 1
+          fi
+          ls -lh "${PRIVATE_DIR}/default.xex" "${PRIVATE_DIR}/shader.arc" "${PRIVATE_DIR}/shader_lt.arc"
+
+      - name: 5. Configura JDK 17, Android SDK/NDK r27c, Ninja & ccache (Ubuntu Linux)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang lld cmake ninja-build ccache pkg-config nasm yasm python3 file zip unzip imagemagick
+          yes | "${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-35" \
+            "build-tools;35.0.0" \
+            "ndk;${ANDROID_NDK_VERSION}" >/dev/null
+          echo "ANDROID_NDK_HOME=${ANDROID_SDK_ROOT}/ndk/${ANDROID_NDK_VERSION}" >> "${GITHUB_ENV}"
+          echo "==> NDK pronto: ${ANDROID_SDK_ROOT}/ndk/${ANDROID_NDK_VERSION}"
+
+      - name: 6. Applica Patch Clean-Room Android su MarathonRecomp v1.0.0
+        id: apply_patch
+        run: |
+          chmod +x android-port/scripts/apply_android_port.sh
+          ./android-port/scripts/apply_android_port.sh \
+            "${GITHUB_WORKSPACE}/MarathonRecomp-Upstream" \
+            "${GITHUB_WORKSPACE}/android-port" \
+            "${GITHUB_WORKSPACE}/android-deps"
+
+          TOOLS_HASH="$({
+            echo "${{ steps.upstream.outputs.sha }}"
+            git -C MarathonRecomp-Upstream diff -- tools/ CMakeLists.txt
+          } | sha256sum | awk '{print substr($1,1,16)}')"
+          echo "tools_hash=${TOOLS_HASH}" >> "${GITHUB_OUTPUT}"
+
+      - name: 7a. Cache Host Tools nativi Linux x64
+        if: ${{ !inputs.clean_cache }}
+        id: cache_host_tools
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/android-deps/host-tools-bin
+          key: android-host-tools-v1-${{ steps.apply_patch.outputs.tools_hash }}
+
+      - name: 7b. Compila Host Tools nativi Linux (XenonRecomp / XenosRecomp SPIR-V)
+        if: ${{ steps.cache_host_tools.outputs.cache-hit != 'true' }}
+        working-directory: MarathonRecomp-Upstream
+        env:
+          VCPKG_ROOT: ${{ github.workspace }}/android-deps/vcpkg-android-stub
+        run: |
+          cmake -S . -B "${GITHUB_WORKSPACE}/build-host" -G Ninja \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_COMPILER=clang \
+            -DCMAKE_CXX_COMPILER=clang++ \
+            -DMARATHON_ANDROID_HOST_TOOLS_ONLY=ON
+          cmake --build "${GITHUB_WORKSPACE}/build-host" \
+            --target XenonRecomp XenosRecomp u8extract file_to_c xexshaderextract --parallel
+
+          BIN_DIR="${GITHUB_WORKSPACE}/android-deps/host-tools-bin"
+          mkdir -p "${BIN_DIR}"
+          for TOOL in XenonRecomp XenosRecomp u8extract file_to_c xexshaderextract; do
+            FOUND="$(find "${GITHUB_WORKSPACE}/build-host" -type f -name "${TOOL}" -executable | head -n 1)"
+            cp "${FOUND}" "${BIN_DIR}/${TOOL}"
+            chmod +x "${BIN_DIR}/${TOOL}"
+          done
+          ls -lh "${BIN_DIR}"
+
+      - name: 8a. Cache FreeType + FFmpeg (XMAFRAMES) statici Android arm64-v8a
+        if: ${{ !inputs.clean_cache }}
+        id: cache_android_deps
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ github.workspace }}/android-deps/freetype-install
+            ${{ github.workspace }}/android-deps/ffmpeg-install
+          key: android-deps-v1-api${{ env.ANDROID_MIN_SDK }}-ft${{ env.FREETYPE_VERSION }}-ff${{ env.FFMPEG_VERSION }}
+
+      - name: 8b. Cross-Compila FreeType e FFmpeg (XMAFRAMES) per Android arm64-v8a
+        if: ${{ steps.cache_android_deps.outputs.cache-hit != 'true' }}
+        run: |
+          TOOLCHAIN="${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64"
+          CC_BIN="${TOOLCHAIN}/bin/aarch64-linux-android${ANDROID_MIN_SDK}-clang"
+          mkdir -p "${GITHUB_WORKSPACE}/android-deps/freetype-src" "${GITHUB_WORKSPACE}/android-deps/freetype-install"
+
+          FT_TAG="VER-${FREETYPE_VERSION//./-}"
+          curl -fSL "https://github.com/freetype/freetype/archive/refs/tags/${FT_TAG}.tar.gz" -o /tmp/freetype.tar.gz
+          tar -xzf /tmp/freetype.tar.gz -C "${GITHUB_WORKSPACE}/android-deps/freetype-src" --strip-components=1
+
+          cmake -S "${GITHUB_WORKSPACE}/android-deps/freetype-src" -B "${GITHUB_WORKSPACE}/android-deps/freetype-build" -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM="android-${ANDROID_MIN_SDK}" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_SHARED_LIBS=OFF \
+            -DFT_DISABLE_HARFBUZZ=ON -DFT_DISABLE_PNG=ON -DFT_DISABLE_BZIP2=ON -DFT_DISABLE_BROTLI=ON \
+            -DCMAKE_INSTALL_PREFIX="${GITHUB_WORKSPACE}/android-deps/freetype-install"
+          cmake --build "${GITHUB_WORKSPACE}/android-deps/freetype-build" --parallel
+          cmake --install "${GITHUB_WORKSPACE}/android-deps/freetype-build"
+
+          # FFmpeg 7.1 statico Android arm64-v8a + patch AV_CODEC_ID_XMAFRAMES
+          mkdir -p "${GITHUB_WORKSPACE}/android-deps/ffmpeg-src" "${GITHUB_WORKSPACE}/android-deps/ffmpeg-install"
+          curl -fSL "https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n${FFMPEG_VERSION}.tar.gz" -o /tmp/ffmpeg.tar.gz
+          tar -xzf /tmp/ffmpeg.tar.gz -C "${GITHUB_WORKSPACE}/android-deps/ffmpeg-src" --strip-components=1
+          cd "${GITHUB_WORKSPACE}/android-deps/ffmpeg-src"
+
+          python3 - << 'PY_XMAFRAMES'
+          import pathlib
+          def patch_once(rel_path, anchor, replacement):
+              p = pathlib.Path(rel_path)
+              src = p.read_text(encoding="utf-8")
+              if "xmaframes" in src or "AV_CODEC_ID_XMAFRAMES" in src:
+                  return
+              assert anchor in src, f"Anchor not found in {rel_path}"
+              p.write_text(src.replace(anchor, replacement, 1), encoding="utf-8")
+
+          patch_once("configure", 'xma2_decoder_select="wmapro_decoder"',
+                     'xma2_decoder_select="wmapro_decoder"\nxmaframes_decoder_select="wmapro_decoder"')
+          patch_once("libavcodec/Makefile", "OBJS-$(CONFIG_XMA2_DECODER)            += wmaprodec.o wma.o wma_common.o",
+                     "OBJS-$(CONFIG_XMA2_DECODER)            += wmaprodec.o wma.o wma_common.o\nOBJS-$(CONFIG_XMAFRAMES_DECODER)       += wmaprodec.o wma.o wma_common.o")
+          patch_once("libavcodec/allcodecs.c", "extern const FFCodec ff_xma2_decoder;",
+                     "extern const FFCodec ff_xma2_decoder;\nextern const FFCodec ff_xmaframes_decoder;")
+          patch_once("libavcodec/codec_desc.c", "    /* subtitle codecs */",
+                     '    { .id = AV_CODEC_ID_XMAFRAMES, .type = AVMEDIA_TYPE_AUDIO, .name = "xmaframes", .long_name = NULL_IF_CONFIG_SMALL("Xbox Media Audio raw frames"), .props = AV_CODEC_PROP_INTRA_ONLY | AV_CODEC_PROP_LOSSY },\n\n    /* subtitle codecs */')
+          patch_once("libavcodec/codec_id.h", "    /* subtitle codecs */",
+                     "    AV_CODEC_ID_XMAFRAMES,\n\n    /* subtitle codecs */")
+
+          wma_path = pathlib.Path("libavcodec/wmaprodec.c")
+          wma_src = wma_path.read_text(encoding="utf-8")
+          if "AV_CODEC_ID_XMAFRAMES" not in wma_src:
+              init_anchor = "    } else if (avctx->codec_id == AV_CODEC_ID_WMAPRO && avctx->extradata_size >= 18) {"
+              wma_src = wma_src.replace(
+                  init_anchor,
+                  "    } else if (avctx->codec_id == AV_CODEC_ID_XMAFRAMES) {\n"
+                  "        s->decode_flags = 0x10d6; s->bits_per_sample = 16; channel_mask = 0;\n"
+                  "        s->nb_channels = avctx->ch_layout.nb_channels;\n" + init_anchor,
+                  1
+              )
+              wma_src += r'''
+          static av_cold int xmaframes_decode_init(AVCodecContext* avctx) {
+              WMAProDecodeCtx *s = avctx->priv_data; avctx->block_align = 2048; return decode_init(s, avctx, 0);
+          }
+          static av_cold int xmaframes_decode_end(AVCodecContext* avctx) {
+              decode_end(avctx->priv_data); return 0;
+          }
+          static int xmaframes_decode_packet(AVCodecContext *avctx, AVFrame *frame, int *got_frame_ptr, AVPacket *avpkt) {
+              WMAProDecodeCtx *s = avctx->priv_data; GetBitContext* gb = &s->gb;
+              if (avpkt->size < 3) return AVERROR_INVALIDDATA;
+              s->buf_bit_size = avpkt->size << 3;
+              init_get_bits(gb, avpkt->data, s->buf_bit_size);
+              uint8_t p_start = get_bits(gb, 3), p_end = get_bits(gb, 3); skip_bits(gb, 2); skip_bits(gb, p_start);
+              int xma_len = show_bits(gb, s->log2_frame_size);
+              if (s->buf_bit_size != 8 + p_start + xma_len + p_end) return AVERROR_INVALIDDATA;
+              save_bits(s, gb, xma_len, 0);
+              frame->nb_samples = s->samples_per_frame;
+              if (ff_get_buffer(avctx, frame, 0) < 0) { s->packet_loss = 1; return 0; }
+              decode_frame(s, frame, got_frame_ptr);
+              return avpkt->size;
+          }
+          const FFCodec ff_xmaframes_decoder = {
+              .p.name = "xmaframes", CODEC_LONG_NAME("Xbox Media Audio raw frames"),
+              .p.type = AVMEDIA_TYPE_AUDIO, .p.id = AV_CODEC_ID_XMAFRAMES,
+              .priv_data_size = sizeof(WMAProDecodeCtx),
+              .init = xmaframes_decode_init, .close = xmaframes_decode_end,
+              FF_CODEC_DECODE_CB(xmaframes_decode_packet), .flush = wmapro_flush,
+              .p.capabilities = AV_CODEC_CAP_DR1,
+              .p.sample_fmts = (const enum AVSampleFormat[]) { AV_SAMPLE_FMT_FLTP, AV_SAMPLE_FMT_NONE },
+              .caps_internal = FF_CODEC_CAP_INIT_CLEANUP,
+          };
+          '''
+              wma_path.write_text(wma_src, encoding="utf-8")
+          PY_XMAFRAMES
+
+          ./configure \
+            --prefix="${GITHUB_WORKSPACE}/android-deps/ffmpeg-install" \
+            --enable-cross-compile --target-os=android --arch=aarch64 \
+            --cc="${CC_BIN}" --ar="${TOOLCHAIN}/bin/llvm-ar" --ranlib="${TOOLCHAIN}/bin/llvm-ranlib" --strip="${TOOLCHAIN}/bin/llvm-strip" \
+            --extra-cflags="-fPIC -O3" \
+            --disable-programs --disable-doc --disable-network --disable-everything \
+            --disable-avdevice --disable-avfilter \
+            --enable-avformat --enable-avcodec --enable-swscale --enable-avutil --enable-swresample \
+            --enable-decoder=xmaframes,xma1,xma2,wmv1,wmv2,wmv3,wmav2,wmapro,theora,vorbis,h264,aac,flac,opus,mp3float,pcm_s16le,pcm_s24le,pcm_f32le,pcm_s16be,adpcm_ms,adpcm_adx,mpeg1video,mpeg2video,mpeg4,vc1 \
+            --enable-demuxer=asf,ogg,mov,wav,flac,mp3,xmv,mpegps \
+            --enable-parser=vorbis,h264,aac,flac,opus,mpegaudio,vc1,mpegvideo,mpeg4video \
+            --enable-protocol=file \
+            --enable-static --disable-shared
+          make -j"$(nproc)"
+          make install
+
+      - name: 9. Cross-Compila libMarathonRecomp.so (Android arm64-v8a Vulkan + ccache)
+        working-directory: MarathonRecomp-Upstream
+        env:
+          VCPKG_ROOT: ${{ github.workspace }}/android-deps/vcpkg-android-stub
+        run: |
+          CONFIG="${{ inputs.build_configuration || 'Release' }}"
+          FREETYPE_ROOT="${GITHUB_WORKSPACE}/android-deps/freetype-install"
+          FFMPEG_ROOT="${GITHUB_WORKSPACE}/android-deps/ffmpeg-install"
+          BIN_DIR="${GITHUB_WORKSPACE}/android-deps/host-tools-bin"
+
+          cmake -S . -B "${GITHUB_WORKSPACE}/build-android" -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM="android-${ANDROID_MIN_SDK}" \
+            -DANDROID_STL=c++_shared \
+            -DCMAKE_BUILD_TYPE="${CONFIG}" \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+            -DMARATHON_ANDROID_PORT=ON \
+            -DMARATHON_RECOMP_VULKAN=ON \
+            -DSDL_VULKAN=ON \
+            -DSDL_HIDAPI_LIBUSB=OFF \
+            -DMARATHON_HOST_XENON_RECOMP="${BIN_DIR}/XenonRecomp" \
+            -DMARATHON_HOST_XENOS_RECOMP="${BIN_DIR}/XenosRecomp" \
+            -DMARATHON_HOST_U8EXTRACT="${BIN_DIR}/u8extract" \
+            -DMARATHON_HOST_FILE_TO_C="${BIN_DIR}/file_to_c" \
+            -DMARATHON_HOST_XEXSHADEREXTRACT="${BIN_DIR}/xexshaderextract" \
+            -DMARATHON_ANDROID_FFMPEG_ROOT="${FFMPEG_ROOT}" \
+            -DMARATHON_ANDROID_FREETYPE_ROOT="${FREETYPE_ROOT}"
+
+          cmake --build "${GITHUB_WORKSPACE}/build-android" --target MarathonRecomp --parallel
+
+      - name: 10. Assembla & Firma KronosAndroid APK (Gradle 8.7 + arm64-v8a jniLibs)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          # Rimuovi i file privati dalla VM prima del packaging APK
+          rm -rf "${GITHUB_WORKSPACE}/MarathonRecomp-Upstream/MarathonRecompLib/private"
+
+          JNI_DIR="${GITHUB_WORKSPACE}/android-port/android/app/src/main/jniLibs/arm64-v8a"
+          mkdir -p "${JNI_DIR}"
+          cp "${GITHUB_WORKSPACE}/build-android/jniLibs/arm64-v8a/libMarathonRecomp.so" "${JNI_DIR}/"
+          cp "${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" "${JNI_DIR}/"
+          SDL_SO="$(find "${GITHUB_WORKSPACE}/build-android" -name 'libSDL3.so' | head -n 1)"
+          if [ -n "${SDL_SO}" ]; then cp "${SDL_SO}" "${JNI_DIR}/"; fi
+
+          if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ]; then
+            echo "${ANDROID_KEYSTORE_BASE64}" | base64 -d > /tmp/kronos-release.keystore
+            export ANDROID_KEYSTORE_PATH="/tmp/kronos-release.keystore"
+          fi
+
+          cd "${GITHUB_WORKSPACE}/android-port/android"
+          gradle assembleRelease --no-daemon
+
+          mkdir -p "${GITHUB_WORKSPACE}/dist-apk"
+          APK_SRC="$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)"
+          cp "${APK_SRC}" "${GITHUB_WORKSPACE}/dist-apk/KronosAndroid-v1.0.0-Android-arm64-v8a.apk"
+          ls -lh "${GITHUB_WORKSPACE}/dist-apk/"
+
+      - name: 11. Carica Artefatto .apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: KronosAndroid-v1.0.0-Android-arm64-v8a
+          path: dist-apk/*.apk
+          retention-days: 30

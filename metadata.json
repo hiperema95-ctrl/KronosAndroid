@@ -1,0 +1,8 @@
+{
+  "name": "Remix Marathon Recompiled Android",
+  "description": "A clean, modular Android port of Marathon Recompiled, enabling seamless gameplay while managing game assets via a custom launcher.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
