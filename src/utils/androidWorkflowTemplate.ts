@@ -280,7 +280,7 @@ ${secretSection}
       - name: 5c. Configura Android SDK/NDK r27c, Ninja & ccache (Ubuntu Linux)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq clang lld cmake ninja-build ccache pkg-config nasm yasm python3 file zip unzip imagemagick \\
+          sudo apt-get install -y -qq clang lld llvm cmake ninja-build ccache pkg-config nasm yasm python3 file zip unzip imagemagick \\
             libfreetype-dev libcurl4-openssl-dev libgtk-3-dev libvulkan-dev zlib1g-dev \\
             libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev \\
             libx11-dev libxext-dev libxrandr-dev libxi-dev libxfixes-dev libxcursor-dev libxss-dev libxkbcommon-dev libwayland-dev libasound2-dev libpulse-dev libdbus-1-dev libudev-dev libgl-dev
@@ -329,6 +329,10 @@ ${secretSection}
             -DCMAKE_BUILD_TYPE=Release \\
             -DCMAKE_C_COMPILER=clang \\
             -DCMAKE_CXX_COMPILER=clang++ \\
+            -DCMAKE_AR="$(command -v llvm-ar)" \\
+            -DCMAKE_RANLIB="$(command -v llvm-ranlib)" \\
+            -DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=lld" \\
+            -DCMAKE_SHARED_LINKER_FLAGS="-fuse-ld=lld" \\
             -DMARATHON_ANDROID_HOST_TOOLS_ONLY=ON \\
             -DSDL_UNIX_CONSOLE_BUILD=ON \\
             -DSDL_X11=OFF \\
@@ -724,7 +728,7 @@ app_cmake = pathlib.Path(sys.argv[3])
 
 def wrap_cmake_calls(src: str, keywords: list[str], condition: str) -> str:
     """Safely wraps complete (single or multi-line) CMake calls matching keywords inside if(<condition>)...endif()."""
-    pattern = re.compile(r'(?im)^([ \\t]*)(add_subdirectory|find_package|pkg_check_modules)\\s*\\(')
+    pattern = re.compile(r'(?im)^([ \\t]*)(add_subdirectory|find_package|pkg_check_modules|include)\\s*\\(')
     out = []
     pos = 0
     for m in pattern.finditer(src):

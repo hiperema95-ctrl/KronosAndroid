@@ -151,7 +151,7 @@ app_cmake = pathlib.Path(sys.argv[3])
 
 def wrap_cmake_calls(src: str, keywords: list[str], condition: str) -> str:
     """Safely wraps complete (single or multi-line) CMake calls matching keywords inside if(<condition>)...endif()."""
-    pattern = re.compile(r'(?im)^([ \t]*)(add_subdirectory|find_package|pkg_check_modules)\s*\(')
+    pattern = re.compile(r'(?im)^([ \t]*)(add_subdirectory|find_package|pkg_check_modules|include)\s*\(')
     out = []
     pos = 0
     for m in pattern.finditer(src):
