@@ -446,8 +446,17 @@ jobs:
           fi
 
           cd "${GITHUB_WORKSPACE}/android-port/android"
-          printf 'android.useAndroidX=true\norg.gradle.jvmargs=-Xmx3g\n' > gradle.properties
-          gradle assembleRelease --no-daemon -Pandroid.useAndroidX=true
+          printf 'android.useAndroidX=true\norg.gradle.jvmargs=-Xmx3g\nsystemProp.org.gradle.internal.http.connectionTimeout=60000\nsystemProp.org.gradle.internal.http.socketTimeout=60000\n' > gradle.properties
+          for ATTEMPT in 1 2; do
+            if gradle assembleRelease --no-daemon -Pandroid.useAndroidX=true; then
+              break
+            fi
+            if [ "${ATTEMPT}" -eq 2 ]; then
+              exit 1
+            fi
+            echo "Gradle assembleRelease fallito al tentativo ${ATTEMPT}, nuovo tentativo tra 15s..."
+            sleep 15
+          done
 
           mkdir -p "${GITHUB_WORKSPACE}/dist-apk"
           APK_SRC="$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)"
