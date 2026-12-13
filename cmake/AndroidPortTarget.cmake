@@ -28,11 +28,12 @@ function(marathon_configure_android_target TARGET_NAME)
         ${MARATHON_ANDROID_FREETYPE_LIB}
     )
 
-    # Keep SDL3 JNI entrypoints exported when SDL3 is statically linked into libMarathonRecomp.so
+    # Keep SDL3 JNI entrypoints and SDL_main exported when SDL3 is statically linked into libMarathonRecomp.so
     if(TARGET SDL3-static)
         target_link_options(${TARGET_NAME} PRIVATE
             "-Wl,--undefined=JNI_OnLoad"
             "-Wl,--undefined=Java_org_libsdl_app_SDLActivity_nativeSetupJNI"
+            "-Wl,--undefined=SDL_main"
         )
     endif()
 

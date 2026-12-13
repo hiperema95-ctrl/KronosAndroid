@@ -9,17 +9,13 @@
 
 #include <android_virtual_controller.h>
 #include <android_vulkan_scaler.h>
-#include <android/choreographer.h>
 #include <android/log.h>
-#include <android/thermal.h>
-#if __ANDROID_API__ >= 33
-#include <android/performance_hint.h>
-#endif
 #include <dlfcn.h>
 #include <jni.h>
 #include <pthread.h>
 #include <signal.h>
 #include <sys/stat.h>
+#include <sys/system_properties.h>
 #include <time.h>
 #include <unistd.h>
 #include <SDL3/SDL_system.h>
@@ -29,14 +25,24 @@
 #include <chrono>
 #include <cmath>
 #include <condition_variable>
+#include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <deque>
 #include <filesystem>
 #include <fstream>
 #include <mutex>
 #include <string>
+#include <string_view>
 #include <vector>
+
+#include <os/locale.h>
+#include <os/logger.h>
+#include <os/media.h>
+#include <os/process.h>
+#include <os/user.h>
+#include <os/version.h>
 
 #define KRONOS_TAG "KronosAndroid"
 #define ALOGI(...) __android_log_print(ANDROID_LOG_INFO, KRONOS_TAG, __VA_ARGS__)
@@ -71,10 +77,11 @@ static std::atomic<bool> g_diagActive{false};
 static std::atomic<uint64_t> g_diagStartMs{0};
 static std::vector<std::string> g_diagLines;
 
-// ADPF Thermal Manager handle (Android 11+ API 30 loaded via dlsym for API 29 compile safety)
-static AThermalManager* g_thermalMgr = nullptr;
-using FnAThermalAcquire = AThermalManager* (*)();
-using FnAThermalRegister = int (*)(AThermalManager*, AThermal_StatusCallback, void*);
+// ADPF Thermal Manager handle (Android 11+ API 30/31 loaded dynamically via dlsym for API 29 compile safety)
+static void* g_thermalMgr = nullptr;
+using KronosThermalCallback = void (*)(void*, int);
+using FnAThermalAcquire = void* (*)();
+using FnAThermalRegister = int (*)(void*, KronosThermalCallback, void*);
 
 static uint64_t MonotonicNowMs() {
     struct timespec ts{};
@@ -95,14 +102,15 @@ static uint32_t ReadTotalRamMiB() {
     return 6144;
 }
 
-static void OnThermalStatusChanged(void*, AThermalStatus status) {
+static void OnThermalStatusChanged(void*, int status) {
+    // Matches AThermalStatus: 0=NONE, 1=LIGHT, 2=MODERATE, 3=SEVERE, 4=CRITICAL, 5=EMERGENCY, 6=SHUTDOWN
     int mapped = 0;
-    if (status >= ATHERMAL_STATUS_SEVERE) mapped = 3;
-    else if (status == ATHERMAL_STATUS_MODERATE) mapped = 2;
-    else if (status == ATHERMAL_STATUS_LIGHT) mapped = 1;
+    if (status >= 3) mapped = 3;
+    else if (status == 2) mapped = 2;
+    else if (status == 1) mapped = 1;
     g_thermalState.store(mapped, std::memory_order_release);
     char buf[96];
-    std::snprintf(buf, sizeof(buf), "ADPF thermal status changed -> level=%d (raw=%d)", mapped, static_cast<int>(status));
+    std::snprintf(buf, sizeof(buf), "ADPF thermal status changed -> level=%d (raw=%d)", mapped, status);
     MarathonAndroid_LogLine("THERMAL", buf);
 }
 
@@ -438,3 +446,172 @@ bool MarathonAndroid_DiagSessionStopAndExport(char* outFilePath, size_t outFileP
 }
 
 } // extern "C"
+
+// ============================================================================
+// Upstream MarathonRecomp os::* C++ Platform Implementations for Android
+// (MarathonRecomp/CMakeLists.txt skips os/linux/*.cpp when CMAKE_SYSTEM_NAME == Android)
+// ============================================================================
+
+namespace os::logger {
+
+void Init() {
+    MarathonAndroid_LogLine("BOOT", "KronosAndroid logger initialized (Android arm64-v8a Vulkan)");
+}
+
+void Log(const std::string_view str, ELogType type, const char* func) {
+    int prio = ANDROID_LOG_INFO;
+    const char* tag = "INFO";
+    switch (type) {
+        case ELogType::Warning: prio = ANDROID_LOG_WARN; tag = "WARN"; break;
+        case ELogType::Error:   prio = ANDROID_LOG_ERROR; tag = "ERROR"; break;
+        case ELogType::Utility: prio = ANDROID_LOG_DEBUG; tag = "UTIL"; break;
+        case ELogType::Info:
+        default:                prio = ANDROID_LOG_INFO; tag = "INFO"; break;
+    }
+    std::string msg;
+    if (func && func[0] != '\0' && std::strcmp(func, "*") != 0) {
+        msg.reserve(std::strlen(func) + str.size() + 4);
+        msg.append("[");
+        msg.append(func);
+        msg.append("] ");
+    }
+    msg.append(str.data(), str.size());
+    __android_log_print(prio, KRONOS_TAG, "%s", msg.c_str());
+    if (type == ELogType::Warning || type == ELogType::Error) {
+        MarathonAndroid_LogLine(tag, msg.c_str());
+    }
+}
+
+} // namespace os::logger
+
+namespace os::locale {
+
+static void AppendUtf8(std::string& out, uint32_t cp) {
+    if (cp < 0x80) {
+        out.push_back(static_cast<char>(cp));
+    } else if (cp < 0x800) {
+        out.push_back(static_cast<char>(0xC0 | (cp >> 6)));
+        out.push_back(static_cast<char>(0x80 | (cp & 0x3F)));
+    } else if (cp < 0x10000) {
+        out.push_back(static_cast<char>(0xE0 | (cp >> 12)));
+        out.push_back(static_cast<char>(0x80 | ((cp >> 6) & 0x3F)));
+        out.push_back(static_cast<char>(0x80 | (cp & 0x3F)));
+    } else {
+        out.push_back(static_cast<char>(0xF0 | (cp >> 18)));
+        out.push_back(static_cast<char>(0x80 | ((cp >> 12) & 0x3F)));
+        out.push_back(static_cast<char>(0x80 | ((cp >> 6) & 0x3F)));
+        out.push_back(static_cast<char>(0x80 | (cp & 0x3F)));
+    }
+}
+
+std::string ConvertToUTF8(Encoding in_encoding, const std::string& in_rStr) {
+    if (in_encoding != Encoding::ShiftJIS) {
+        return in_rStr;
+    }
+    std::string out;
+    out.reserve(in_rStr.size() * 2);
+    for (size_t i = 0; i < in_rStr.size(); ++i) {
+        const uint8_t b1 = static_cast<uint8_t>(in_rStr[i]);
+        if (b1 < 0x80) {
+            out.push_back(static_cast<char>(b1));
+        } else if (b1 >= 0xA1 && b1 <= 0xDF) {
+            // Half-width Katakana (U+FF61..U+FF9F)
+            AppendUtf8(out, 0xFF61u + (b1 - 0xA1u));
+        } else if (((b1 >= 0x81 && b1 <= 0x9F) || (b1 >= 0xE0 && b1 <= 0xFC)) && i + 1 < in_rStr.size()) {
+            // Double-byte Shift-JIS sequence: map common punctuation/Hiragana/Katakana or emit U+FFFD safely
+            const uint8_t b2 = static_cast<uint8_t>(in_rStr[++i]);
+            if (b1 == 0x81 && b2 == 0x40) {
+                AppendUtf8(out, 0x3000u); // Ideographic space
+            } else if (b1 == 0x82 && b2 >= 0x9F && b2 <= 0xF1) {
+                AppendUtf8(out, 0x3041u + (b2 - 0x9Fu)); // Hiragana
+            } else if (b1 == 0x83 && b2 >= 0x40 && b2 <= 0x96) {
+                const uint32_t offset = (b2 > 0x7Fu) ? (b2 - 0x41u) : (b2 - 0x40u);
+                AppendUtf8(out, 0x30A1u + offset); // Katakana
+            } else {
+                AppendUtf8(out, 0xFFFDu);
+            }
+        } else {
+            AppendUtf8(out, 0xFFFDu);
+        }
+    }
+    return out;
+}
+
+} // namespace os::locale
+
+namespace os::media {
+
+bool IsExternalMediaPlaying() {
+    return false;
+}
+
+} // namespace os::media
+
+namespace os::process {
+
+std::filesystem::path GetExecutablePath() {
+    char buf[1024] = {};
+    ssize_t len = readlink("/proc/self/exe", buf, sizeof(buf) - 1);
+    if (len > 0) {
+        buf[len] = '\0';
+        return std::filesystem::path(buf);
+    }
+    return std::filesystem::path(MarathonAndroid_GetUserDataRoot()) / "libMarathonRecomp.so";
+}
+
+std::filesystem::path GetExecutableRoot() {
+    return std::filesystem::path(MarathonAndroid_GetUserDataRoot());
+}
+
+std::filesystem::path GetWorkingDirectory() {
+    std::error_code ec;
+    auto cwd = std::filesystem::current_path(ec);
+    if (!ec && !cwd.empty()) return cwd;
+    return GetExecutableRoot();
+}
+
+bool SetWorkingDirectory(const std::filesystem::path& path) {
+    std::error_code ec;
+    std::filesystem::current_path(path, ec);
+    return !ec;
+}
+
+bool StartProcess(const std::filesystem::path&, const std::vector<std::string>&, std::filesystem::path) {
+    // Subprocess spawning is unsupported inside Android's SELinux app sandbox.
+    return false;
+}
+
+void CheckConsole() {
+    g_consoleVisible = false;
+}
+
+void ShowConsole() {
+    g_consoleVisible = false;
+}
+
+} // namespace os::process
+
+namespace os::user {
+
+bool IsDarkTheme() {
+    return true;
+}
+
+} // namespace os::user
+
+namespace os::version {
+
+OSVersion GetOSVersion() {
+    OSVersion ver{};
+    char prop[PROP_VALUE_MAX] = {};
+    if (__system_property_get("ro.build.version.release", prop) > 0) {
+        ver.Major = static_cast<uint32_t>(std::strtoul(prop, nullptr, 10));
+    }
+    if (ver.Major == 0) {
+        ver.Major = 10;
+    }
+    ver.Build = static_cast<uint32_t>(android_get_device_api_level());
+    return ver;
+}
+
+} // namespace os::version

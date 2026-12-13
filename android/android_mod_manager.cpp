@@ -4,6 +4,7 @@
 
 #include <android_mod_manager.h>
 #include <android_virtual_controller.h>
+#include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <regex>

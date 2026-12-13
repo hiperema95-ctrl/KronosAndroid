@@ -507,7 +507,6 @@ ${secretSection}
             -DCMAKE_C_COMPILER_LAUNCHER=ccache \\
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \\
             -DMARATHON_ANDROID_PORT=ON \\
-            -DMARATHON_RECOMP_VULKAN=ON \\
             -DSDL_VULKAN=ON \\
             -DSDL_HIDAPI_LIBUSB=OFF \\
             -DMARATHON_HOST_XENON_RECOMP="\${BIN_DIR}/XenonRecomp" \\
@@ -652,9 +651,202 @@ if h_path.exists() and cpp_path.exists():
 
     cpp_src = cpp_path.read_text(encoding="utf-8")
     if "MARATHON_ANDROID_STREAMING_XISO" not in cpp_src:
-        marker = "// MARATHON_ANDROID_STREAMING_XISO (supports 0x0, 0xFB20, 0x20600, 0x2080000, 0xFD90000 + MICROSOFT*XBOX*MEDIA)\\n"
-        cpp_path.write_text(marker + cpp_src, encoding="utf-8")
-        print("Annotated iso_file_system.cpp for Android pread() XISO support.")
+        android_impl = r'''#if defined(MARATHON_ANDROID_STREAMING_XISO) && MARATHON_ANDROID_STREAMING_XISO
+#include "iso_file_system.h"
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <cerrno>
+#include <cstdlib>
+#include <cstring>
+#include <stack>
+
+namespace {
+static bool PreadAll(int fd, void* dst, size_t len, uint64_t offset) {
+    uint8_t* out = static_cast<uint8_t*>(dst);
+    size_t done = 0;
+    while (done < len) {
+        ssize_t n = pread(fd, out + done, len - done, static_cast<off_t>(offset + done));
+        if (n < 0) {
+            if (errno == EINTR) continue;
+            return false;
+        }
+        if (n == 0) return false;
+        done += static_cast<size_t>(n);
+    }
+    return true;
+}
+
+static int OpenStreamingIsoFd(const std::filesystem::path& isoPath) {
+    const std::string p = isoPath.string();
+    const char* prefix = "/proc/self/fd/";
+    if (p.rfind(prefix, 0) == 0) {
+        int rawFd = std::atoi(p.c_str() + std::strlen(prefix));
+        if (rawFd >= 0) {
+            int dupFd = dup(rawFd);
+            if (dupFd >= 0) return dupFd;
+        }
+    }
+    return open(p.c_str(), O_RDONLY);
+}
+} // namespace
+
+ISOFileSystem::~ISOFileSystem() {
+    if (isoFd >= 0) {
+        close(isoFd);
+        isoFd = -1;
+    }
+}
+
+ISOFileSystem::ISOFileSystem(const std::filesystem::path& isoPath) {
+    isoFd = OpenStreamingIsoFd(isoPath);
+    if (isoFd < 0) return;
+
+    struct stat st{};
+    if (fstat(isoFd, &st) == 0 && st.st_size > 0) {
+        isoFileSize = static_cast<size_t>(st.st_size);
+    } else {
+        off_t endPos = lseek(isoFd, 0, SEEK_END);
+        isoFileSize = (endPos > 0) ? static_cast<size_t>(endPos) : 0;
+    }
+    if (isoFileSize == 0) {
+        close(isoFd);
+        isoFd = -1;
+        return;
+    }
+
+    name = reinterpret_cast<const char*>(isoPath.filename().u8string().c_str());
+
+    uint64_t gameOffset = 0;
+    constexpr size_t XeSectorSize = 2048;
+    static constexpr size_t PossibleOffsets[] = { 0x00000000, 0x0000FB20, 0x00020600, 0x02080000, 0x0FD90000 };
+    bool magicFound = false;
+    static constexpr char RefMagic[] = "MICROSOFT*XBOX*MEDIA";
+    constexpr size_t RefMagicLen = sizeof(RefMagic) - 1;
+    char magicBuf[RefMagicLen] = {};
+
+    for (size_t baseOff : PossibleOffsets) {
+        size_t fileOffset = baseOff + (32 * XeSectorSize);
+        if ((fileOffset + RefMagicLen) > isoFileSize) continue;
+        if (PreadAll(isoFd, magicBuf, RefMagicLen, fileOffset) &&
+            std::memcmp(magicBuf, RefMagic, RefMagicLen) == 0) {
+            gameOffset = baseOff;
+            magicFound = true;
+        }
+    }
+
+    size_t rootInfoOffset = static_cast<size_t>(gameOffset) + (32 * XeSectorSize) + 20;
+    uint32_t rootInfo[2] = {};
+    if (!magicFound || (rootInfoOffset + 8) > isoFileSize || !PreadAll(isoFd, rootInfo, 8, rootInfoOffset)) {
+        close(isoFd);
+        isoFd = -1;
+        return;
+    }
+
+    const uint32_t rootSector = rootInfo[0];
+    const uint32_t rootSize = rootInfo[1];
+    const size_t rootOffset = static_cast<size_t>(gameOffset) + (static_cast<size_t>(rootSector) * XeSectorSize);
+    constexpr uint32_t MinRootSize = 13;
+    constexpr uint32_t MaxRootSize = 32 * 1024 * 1024;
+    if (rootSize < MinRootSize || rootSize > MaxRootSize) {
+        close(isoFd);
+        isoFd = -1;
+        return;
+    }
+
+    struct IterationStep {
+        std::string fileNameBase;
+        size_t nodeOffset = 0;
+        size_t entryOffset = 0;
+        IterationStep() = default;
+        IterationStep(std::string b, size_t n, size_t e) : fileNameBase(std::move(b)), nodeOffset(n), entryOffset(e) {}
+    };
+
+    std::stack<IterationStep> iterationStack;
+    iterationStack.emplace("", rootOffset, 0);
+    uint8_t headerBuf[14];
+    char fileName[256];
+    constexpr uint8_t FileAttributeDirectory = 0x10;
+
+    while (!iterationStack.empty()) {
+        IterationStep step = std::move(iterationStack.top());
+        iterationStack.pop();
+
+        size_t infoOffset = step.nodeOffset + step.entryOffset;
+        if ((infoOffset + 14) > isoFileSize || !PreadAll(isoFd, headerBuf, 14, infoOffset)) {
+            close(isoFd);
+            isoFd = -1;
+            return;
+        }
+
+        uint16_t nodeL = 0, nodeR = 0;
+        uint32_t sector = 0, length = 0;
+        std::memcpy(&nodeL, headerBuf + 0, 2);
+        std::memcpy(&nodeR, headerBuf + 2, 2);
+        std::memcpy(&sector, headerBuf + 4, 4);
+        std::memcpy(&length, headerBuf + 8, 4);
+        const uint8_t attributes = headerBuf[12];
+        const uint8_t nameLength = headerBuf[13];
+
+        size_t nameOffset = infoOffset + 14;
+        if ((nameOffset + nameLength) > isoFileSize ||
+            (nameLength > 0 && !PreadAll(isoFd, fileName, nameLength, nameOffset))) {
+            close(isoFd);
+            isoFd = -1;
+            return;
+        }
+        fileName[nameLength] = '\\0';
+
+        if (nodeL) iterationStack.emplace(step.fileNameBase, step.nodeOffset, static_cast<size_t>(nodeL) * 4);
+        if (nodeR) iterationStack.emplace(step.fileNameBase, step.nodeOffset, static_cast<size_t>(nodeR) * 4);
+
+        std::string fileNameUTF8 = step.fileNameBase + fileName;
+        if (attributes & FileAttributeDirectory) {
+            if (length > 0) {
+                iterationStack.emplace(fileNameUTF8 + "/", static_cast<size_t>(gameOffset) + static_cast<size_t>(sector) * XeSectorSize, 0);
+            }
+        } else {
+            fileMap[fileNameUTF8] = { static_cast<size_t>(gameOffset) + static_cast<size_t>(sector) * XeSectorSize, length };
+        }
+    }
+}
+
+bool ISOFileSystem::load(const std::string& path, uint8_t* fileData, size_t fileDataMaxByteCount) const {
+    if (isoFd < 0) return false;
+    auto it = fileMap.find(path);
+    if (it == fileMap.end()) return false;
+    const size_t offset = std::get<0>(it->second);
+    const size_t size = std::get<1>(it->second);
+    if (fileDataMaxByteCount < size) return false;
+    if (size == 0) return true;
+    return PreadAll(isoFd, fileData, size, offset);
+}
+
+size_t ISOFileSystem::getSize(const std::string& path) const {
+    auto it = fileMap.find(path);
+    return (it != fileMap.end()) ? std::get<1>(it->second) : 0;
+}
+
+bool ISOFileSystem::exists(const std::string& path) const {
+    return fileMap.find(path) != fileMap.end();
+}
+
+const std::string& ISOFileSystem::getName() const {
+    return name;
+}
+
+bool ISOFileSystem::empty() const {
+    return isoFd < 0;
+}
+
+std::unique_ptr<ISOFileSystem> ISOFileSystem::create(const std::filesystem::path& isoPath) {
+    auto isoFs = std::make_unique<ISOFileSystem>(isoPath);
+    return isoFs->empty() ? nullptr : std::move(isoFs);
+}
+#else
+'''
+        cpp_path.write_text(android_impl + cpp_src + "\\n#endif\\n", encoding="utf-8")
+        print("Patched iso_file_system.cpp with full Android pread() streaming XISO reader.")
 PY_ISO
 
 echo "==> [4/8] Patch InstallerWizard (Direct XISO + Separate DLC Picker Modes) & Touch UI..."
@@ -674,20 +866,297 @@ if p.exists():
         print("Patched installer_wizard.cpp for Android SAF direct XISO + separate DLC picker.")
 PY_WIZ
 
-echo "==> [5/8] Patch ARM64 CAS / atomic_ref, Case-Insensitive F2FS/ext4 FS, LMK MADV_DONTNEED & AAudio..."
-python3 - "\${UPSTREAM_DIR}/MarathonRecomp/kernel/imports.cpp" << 'PY_ARM64'
+echo "==> [5/8] Patch C++20 std::atomic_ref (NDK r27c libc++), ARM64 CAS, GameWindow ANativeWindow, UserPaths, UpdateChecker & SDL_main..."
+python3 - "\${UPSTREAM_DIR}/MarathonRecomp/stdafx.h" "\${UPSTREAM_DIR}/MarathonRecomp/kernel/imports.cpp" "\${UPSTREAM_DIR}/MarathonRecomp/ui/game_window.cpp" "\${UPSTREAM_DIR}/MarathonRecomp/user/paths.cpp" "\${UPSTREAM_DIR}/MarathonRecomp/install/update_checker.cpp" "\${UPSTREAM_DIR}/MarathonRecomp/main.cpp" << 'PY_ARM64'
 import sys, pathlib
-p = pathlib.Path(sys.argv[1])
-if p.exists():
-    src = p.read_text(encoding="utf-8")
+
+stdafx_path = pathlib.Path(sys.argv[1])
+imports_path = pathlib.Path(sys.argv[2])
+window_path = pathlib.Path(sys.argv[3])
+paths_path = pathlib.Path(sys.argv[4])
+updater_path = pathlib.Path(sys.argv[5])
+main_path = pathlib.Path(sys.argv[6])
+
+if stdafx_path.exists():
+    src = stdafx_path.read_text(encoding="utf-8")
+    if "MARATHON_ANDROID_ATOMIC_REF_POLYFILL" not in src:
+        atomic_ref_polyfill = r'''
+// MARATHON_ANDROID_ATOMIC_REF_POLYFILL: C++20 std::atomic_ref for Android NDK r27c (libc++ 18)
+#if defined(__ANDROID__)
+#include <atomic>
+#if !defined(__cpp_lib_atomic_ref) || (__cpp_lib_atomic_ref < 201806L)
+#include <climits>
+#include <condition_variable>
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <linux/futex.h>
+#include <mutex>
+#include <sys/syscall.h>
+#include <type_traits>
+#include <unistd.h>
+
+namespace std {
+
+namespace __kronos_detail {
+struct AtomicWaitBucket {
+    mutex mtx;
+    condition_variable cv;
+};
+inline AtomicWaitBucket& atomic_wait_bucket(const volatile void* ptr) noexcept {
+    static AtomicWaitBucket buckets[64];
+    const uintptr_t h = reinterpret_cast<uintptr_t>(ptr);
+    return buckets[(h ^ (h >> 6) ^ (h >> 12)) & 63u];
+}
+inline constexpr int to_builtin_order(memory_order m) noexcept {
+    switch (m) {
+        case memory_order_relaxed: return __ATOMIC_RELAXED;
+        case memory_order_consume: return __ATOMIC_CONSUME;
+        case memory_order_acquire: return __ATOMIC_ACQUIRE;
+        case memory_order_release: return __ATOMIC_RELEASE;
+        case memory_order_acq_rel: return __ATOMIC_ACQ_REL;
+        case memory_order_seq_cst:
+        default:                   return __ATOMIC_SEQ_CST;
+    }
+}
+inline constexpr int to_failure_order(memory_order success) noexcept {
+    switch (success) {
+        case memory_order_acq_rel: return __ATOMIC_ACQUIRE;
+        case memory_order_release: return __ATOMIC_RELAXED;
+        default:                   return to_builtin_order(success);
+    }
+}
+} // namespace __kronos_detail
+
+template <class T>
+class atomic_ref {
+    static_assert(is_trivially_copyable_v<T>, "std::atomic_ref requires a trivially copyable type");
+    T* ptr_;
+
+public:
+    using value_type = T;
+    static constexpr size_t required_alignment = alignof(T);
+    static constexpr bool is_always_lock_free = __atomic_always_lock_free(sizeof(T), nullptr);
+
+    explicit atomic_ref(T& obj) noexcept : ptr_(&obj) {}
+    atomic_ref(const atomic_ref&) noexcept = default;
+    atomic_ref& operator=(const atomic_ref&) = delete;
+
+    bool is_lock_free() const noexcept {
+        return __atomic_is_lock_free(sizeof(T), ptr_);
+    }
+
+    void store(T desired, memory_order order = memory_order_seq_cst) const noexcept {
+        __atomic_store(ptr_, &desired, __kronos_detail::to_builtin_order(order));
+    }
+
+    T operator=(T desired) const noexcept {
+        store(desired);
+        return desired;
+    }
+
+    T load(memory_order order = memory_order_seq_cst) const noexcept {
+        alignas(T) unsigned char buf[sizeof(T)];
+        __atomic_load(ptr_, buf, __kronos_detail::to_builtin_order(order));
+        T out;
+        memcpy(&out, buf, sizeof(T));
+        return out;
+    }
+
+    operator T() const noexcept { return load(); }
+
+    T exchange(T desired, memory_order order = memory_order_seq_cst) const noexcept {
+        alignas(T) unsigned char buf[sizeof(T)];
+        __atomic_exchange(ptr_, &desired, buf, __kronos_detail::to_builtin_order(order));
+        T out;
+        memcpy(&out, buf, sizeof(T));
+        return out;
+    }
+
+    bool compare_exchange_weak(T& expected, T desired, memory_order success, memory_order failure) const noexcept {
+        return __atomic_compare_exchange(
+            ptr_, &expected, &desired, true,
+            __kronos_detail::to_builtin_order(success),
+            __kronos_detail::to_builtin_order(failure));
+    }
+
+    bool compare_exchange_weak(T& expected, T desired, memory_order order = memory_order_seq_cst) const noexcept {
+        return __atomic_compare_exchange(
+            ptr_, &expected, &desired, true,
+            __kronos_detail::to_builtin_order(order),
+            __kronos_detail::to_failure_order(order));
+    }
+
+    bool compare_exchange_strong(T& expected, T desired, memory_order success, memory_order failure) const noexcept {
+        return __atomic_compare_exchange(
+            ptr_, &expected, &desired, false,
+            __kronos_detail::to_builtin_order(success),
+            __kronos_detail::to_builtin_order(failure));
+    }
+
+    bool compare_exchange_strong(T& expected, T desired, memory_order order = memory_order_seq_cst) const noexcept {
+        return __atomic_compare_exchange(
+            ptr_, &expected, &desired, false,
+            __kronos_detail::to_builtin_order(order),
+            __kronos_detail::to_failure_order(order));
+    }
+
+    void wait(T old, memory_order order = memory_order_seq_cst) const noexcept {
+        if constexpr (sizeof(T) == 4 && alignof(T) >= 4) {
+            uint32_t oldBits = 0;
+            memcpy(&oldBits, &old, sizeof(uint32_t));
+            for (;;) {
+                T cur = load(order);
+                uint32_t curBits = 0;
+                memcpy(&curBits, &cur, sizeof(uint32_t));
+                if (curBits != oldBits) return;
+                syscall(SYS_futex, reinterpret_cast<uint32_t*>(ptr_), FUTEX_WAIT_PRIVATE, oldBits, nullptr, nullptr, 0);
+            }
+        } else {
+            auto& bucket = __kronos_detail::atomic_wait_bucket(ptr_);
+            unique_lock<mutex> lk(bucket.mtx);
+            for (;;) {
+                T cur = load(order);
+                if (memcmp(&cur, &old, sizeof(T)) != 0) return;
+                bucket.cv.wait(lk);
+            }
+        }
+    }
+
+    void notify_one() const noexcept {
+        if constexpr (sizeof(T) == 4 && alignof(T) >= 4) {
+            syscall(SYS_futex, reinterpret_cast<uint32_t*>(ptr_), FUTEX_WAKE_PRIVATE, 1, nullptr, nullptr, 0);
+        } else {
+            auto& bucket = __kronos_detail::atomic_wait_bucket(ptr_);
+            { lock_guard<mutex> lk(bucket.mtx); }
+            bucket.cv.notify_all();
+        }
+    }
+
+    void notify_all() const noexcept {
+        if constexpr (sizeof(T) == 4 && alignof(T) >= 4) {
+            syscall(SYS_futex, reinterpret_cast<uint32_t*>(ptr_), FUTEX_WAKE_PRIVATE, INT_MAX, nullptr, nullptr, 0);
+        } else {
+            auto& bucket = __kronos_detail::atomic_wait_bucket(ptr_);
+            { lock_guard<mutex> lk(bucket.mtx); }
+            bucket.cv.notify_all();
+        }
+    }
+
+    T fetch_add(T arg, memory_order order = memory_order_seq_cst) const noexcept
+        requires (is_integral_v<T> && !is_same_v<T, bool>) {
+        return __atomic_fetch_add(ptr_, arg, __kronos_detail::to_builtin_order(order));
+    }
+    T fetch_sub(T arg, memory_order order = memory_order_seq_cst) const noexcept
+        requires (is_integral_v<T> && !is_same_v<T, bool>) {
+        return __atomic_fetch_sub(ptr_, arg, __kronos_detail::to_builtin_order(order));
+    }
+    T fetch_and(T arg, memory_order order = memory_order_seq_cst) const noexcept
+        requires (is_integral_v<T> && !is_same_v<T, bool>) {
+        return __atomic_fetch_and(ptr_, arg, __kronos_detail::to_builtin_order(order));
+    }
+    T fetch_or(T arg, memory_order order = memory_order_seq_cst) const noexcept
+        requires (is_integral_v<T> && !is_same_v<T, bool>) {
+        return __atomic_fetch_or(ptr_, arg, __kronos_detail::to_builtin_order(order));
+    }
+    T fetch_xor(T arg, memory_order order = memory_order_seq_cst) const noexcept
+        requires (is_integral_v<T> && !is_same_v<T, bool>) {
+        return __atomic_fetch_xor(ptr_, arg, __kronos_detail::to_builtin_order(order));
+    }
+
+    T operator++() const noexcept requires (is_integral_v<T> && !is_same_v<T, bool>) { return fetch_add(1) + 1; }
+    T operator++(int) const noexcept requires (is_integral_v<T> && !is_same_v<T, bool>) { return fetch_add(1); }
+    T operator--() const noexcept requires (is_integral_v<T> && !is_same_v<T, bool>) { return fetch_sub(1) - 1; }
+    T operator--(int) const noexcept requires (is_integral_v<T> && !is_same_v<T, bool>) { return fetch_sub(1); }
+    T operator+=(T arg) const noexcept requires (is_integral_v<T> && !is_same_v<T, bool>) { return fetch_add(arg) + arg; }
+    T operator-=(T arg) const noexcept requires (is_integral_v<T> && !is_same_v<T, bool>) { return fetch_sub(arg) - arg; }
+    T operator&=(T arg) const noexcept requires (is_integral_v<T> && !is_same_v<T, bool>) { return fetch_and(arg) & arg; }
+    T operator|=(T arg) const noexcept requires (is_integral_v<T> && !is_same_v<T, bool>) { return fetch_or(arg) | arg; }
+    T operator^=(T arg) const noexcept requires (is_integral_v<T> && !is_same_v<T, bool>) { return fetch_xor(arg) ^ arg; }
+};
+
+template <class T>
+atomic_ref(T&) -> atomic_ref<T>;
+
+} // namespace std
+#endif
+#endif
+'''
+        stdafx_path.write_text(src + atomic_ref_polyfill, encoding="utf-8")
+        print("Patched MarathonRecomp/stdafx.h with C++20 std::atomic_ref polyfill (NDK r27c libc++ 18).")
+
+if imports_path.exists():
+    src = imports_path.read_text(encoding="utf-8")
     if "MARATHON_ANDROID_ARM64_CAS_FIX" not in src:
         src = src.replace(
             "if (signaled.compare_exchange_weak(expected, false))",
             "if (signaled.compare_exchange_strong(expected, false))"
         )
         src = "// MARATHON_ANDROID_ARM64_CAS_FIX\\n" + src
-        p.write_text(src, encoding="utf-8")
+        imports_path.write_text(src, encoding="utf-8")
         print("Patched kernel/imports.cpp with ARM64 strong CAS fix.")
+
+if window_path.exists():
+    src = window_path.read_text(encoding="utf-8")
+    if "SDL_PROP_WINDOW_ANDROID_WINDOW_POINTER" not in src:
+        src = "#if defined(__ANDROID__)\\n#include <android/native_window.h>\\n#endif\\n" + src
+        src = src.replace(
+            "#ifdef __linux__\\n    SDL_SetHint(SDL_HINT_APP_ID,",
+            "#if defined(__linux__) && !defined(__ANDROID__)\\n    SDL_SetHint(SDL_HINT_APP_ID,"
+        )
+        src = src.replace(
+            "#elif defined(PLUME_SDL_VULKAN_ENABLED)\\n    s_renderWindow = s_pWindow;",
+            "#elif defined(__ANDROID__)\\n"
+            "    s_renderWindow = (ANativeWindow*)SDL_GetPointerProperty(SDL_GetWindowProperties(s_pWindow), SDL_PROP_WINDOW_ANDROID_WINDOW_POINTER, nullptr);\\n"
+            "#elif defined(PLUME_SDL_VULKAN_ENABLED)\\n    s_renderWindow = s_pWindow;"
+        )
+        src = src.replace(
+            "#ifdef PLUME_SDL_VULKAN_ENABLED\\n    flags |= SDL_WINDOW_VULKAN;\\n#endif",
+            "#if defined(PLUME_SDL_VULKAN_ENABLED) || defined(__ANDROID__)\\n    flags |= SDL_WINDOW_VULKAN;\\n#endif"
+        )
+        window_path.write_text(src, encoding="utf-8")
+        print("Patched ui/game_window.cpp for Android ANativeWindow* + SDL_WINDOW_VULKAN.")
+
+if paths_path.exists():
+    src = paths_path.read_text(encoding="utf-8")
+    if "MarathonAndroid_GetUserDataRoot" not in src:
+        src = (
+            "#if defined(__ANDROID__)\\n"
+            "#include <android_virtual_controller.h>\\n"
+            "#endif\\n" + src
+        )
+        src = src.replace(
+            "#if defined(_WIN32)",
+            "#if defined(__ANDROID__)\\n"
+            "    userPath = std::filesystem::path(MarathonAndroid_GetUserDataRoot());\\n"
+            "#elif defined(_WIN32)",
+            1
+        )
+        paths_path.write_text(src, encoding="utf-8")
+        print("Patched user/paths.cpp to use Android writable user data directory.")
+
+if updater_path.exists():
+    src = updater_path.read_text(encoding="utf-8")
+    if "MarathonAndroid_OpenURL" not in src:
+        src = src.replace(
+            "#elif defined(__linux__)\\n    std::string command = \\"xdg-open \\"",
+            "#elif defined(__ANDROID__)\\n    MarathonAndroid_OpenURL(VISIT_URL);\\n#elif defined(__linux__)\\n    std::string command = \\"xdg-open \\""
+        )
+        updater_path.write_text(src, encoding="utf-8")
+        print("Patched install/update_checker.cpp to route VISIT_URL through Android Intent.")
+
+if main_path.exists():
+    src = main_path.read_text(encoding="utf-8")
+    if "SDL_main(" not in src:
+        src += (
+            "\\n#if defined(__ANDROID__)\\n"
+            "extern \\"C\\" __attribute__((visibility(\\"default\\"))) int SDL_main(int argc, char* argv[]) {\\n"
+            "    return main(argc, argv);\\n"
+            "}\\n"
+            "#endif\\n"
+        )
+        main_path.write_text(src, encoding="utf-8")
+        print("Patched main.cpp to export SDL_main for Android SDLActivity.")
 PY_ARM64
 
 echo "==> [6/8] Patch Plume Vulkan (VK_KHR_android_surface, SW BC1-BC7 fallback for Mali, Vulkan FSR 1.0 + Adaptive Refresh)..."
