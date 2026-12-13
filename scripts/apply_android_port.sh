@@ -288,21 +288,22 @@ if p.exists():
 PY_WIZ
 
 echo "==> [5/8] Patch C++20 std::atomic_ref (NDK r27c libc++), ARM64 CAS, GameWindow ANativeWindow, UserPaths, UpdateChecker & SDL_main..."
-python3 - "${UPSTREAM_DIR}/MarathonRecomp/stdafx.h" "${UPSTREAM_DIR}/MarathonRecomp/kernel/imports.cpp" "${UPSTREAM_DIR}/MarathonRecomp/ui/game_window.cpp" "${UPSTREAM_DIR}/MarathonRecomp/user/paths.cpp" "${UPSTREAM_DIR}/MarathonRecomp/install/update_checker.cpp" "${UPSTREAM_DIR}/MarathonRecomp/main.cpp" << 'PY_ARM64'
+python3 - "${UPSTREAM_DIR}/MarathonRecomp/stdafx.h" "${UPSTREAM_DIR}/MarathonRecomp/kernel/imports.cpp" "${UPSTREAM_DIR}/MarathonRecomp/ui/game_window.cpp" "${UPSTREAM_DIR}/MarathonRecomp/user/paths.cpp" "${UPSTREAM_DIR}/MarathonRecomp/user/paths.h" "${UPSTREAM_DIR}/MarathonRecomp/install/update_checker.cpp" "${UPSTREAM_DIR}/MarathonRecomp/main.cpp" << 'PY_ARM64'
 import sys, pathlib
 
 stdafx_path = pathlib.Path(sys.argv[1])
 imports_path = pathlib.Path(sys.argv[2])
 window_path = pathlib.Path(sys.argv[3])
 paths_path = pathlib.Path(sys.argv[4])
-updater_path = pathlib.Path(sys.argv[5])
-main_path = pathlib.Path(sys.argv[6])
+paths_h_path = pathlib.Path(sys.argv[5])
+updater_path = pathlib.Path(sys.argv[6])
+main_path = pathlib.Path(sys.argv[7])
 
 if stdafx_path.exists():
     src = stdafx_path.read_text(encoding="utf-8")
     if "MARATHON_ANDROID_ATOMIC_REF_POLYFILL" not in src:
         atomic_ref_polyfill = r'''
-// MARATHON_ANDROID_ATOMIC_REF_POLYFILL: C++20 std::atomic_ref for Android NDK r27c (libc++ 18)
+// MARATHON_ANDROID_ATOMIC_REF_POLYFILL: C++20 std::atomic_ref for Android NDK r27c (libc++ 18 / Clang 18)
 #if defined(__ANDROID__)
 #include <atomic>
 #if !defined(__cpp_lib_atomic_ref) || (__cpp_lib_atomic_ref < 201806L)
@@ -347,12 +348,39 @@ inline constexpr int to_failure_order(memory_order success) noexcept {
         default:                   return to_builtin_order(success);
     }
 }
+
+template <size_t N> struct atomic_storage { using type = void; };
+template <> struct atomic_storage<1> { using type = uint8_t; };
+template <> struct atomic_storage<2> { using type = uint16_t; };
+template <> struct atomic_storage<4> { using type = uint32_t; };
+template <> struct atomic_storage<8> { using type = uint64_t; };
+#if defined(__SIZEOF_INT128__)
+__extension__ template <> struct atomic_storage<16> { using type = unsigned __int128; };
+#endif
+
+template <class T>
+using atomic_storage_t = typename atomic_storage<sizeof(T)>::type;
+
+template <class To, class From>
+inline To bit_copy(const From& src) noexcept {
+    static_assert(sizeof(To) == sizeof(From));
+#if defined(__clang__) || (defined(__GNUC__) && __GNUC__ >= 11)
+    return __builtin_bit_cast(To, src);
+#else
+    To dst;
+    memcpy(&dst, &src, sizeof(To));
+    return dst;
+#endif
+}
 } // namespace __kronos_detail
 
 template <class T>
 class atomic_ref {
     static_assert(is_trivially_copyable_v<T>, "std::atomic_ref requires a trivially copyable type");
     T* ptr_;
+
+    using Storage = __kronos_detail::atomic_storage_t<T>;
+    static constexpr bool kHasIntegerStorage = !is_void_v<Storage>;
 
 public:
     using value_type = T;
@@ -368,7 +396,12 @@ public:
     }
 
     void store(T desired, memory_order order = memory_order_seq_cst) const noexcept {
-        __atomic_store(ptr_, &desired, __kronos_detail::to_builtin_order(order));
+        if constexpr (kHasIntegerStorage) {
+            const Storage val = __kronos_detail::bit_copy<Storage>(desired);
+            __atomic_store_n(reinterpret_cast<Storage*>(ptr_), val, __kronos_detail::to_builtin_order(order));
+        } else {
+            __atomic_store(ptr_, &desired, __kronos_detail::to_builtin_order(order));
+        }
     }
 
     T operator=(T desired) const noexcept {
@@ -377,49 +410,112 @@ public:
     }
 
     T load(memory_order order = memory_order_seq_cst) const noexcept {
-        alignas(T) unsigned char buf[sizeof(T)];
-        __atomic_load(ptr_, buf, __kronos_detail::to_builtin_order(order));
-        T out;
-        memcpy(&out, buf, sizeof(T));
-        return out;
+        if constexpr (kHasIntegerStorage) {
+            const Storage val = __atomic_load_n(reinterpret_cast<const Storage*>(ptr_), __kronos_detail::to_builtin_order(order));
+            return __kronos_detail::bit_copy<T>(val);
+        } else {
+            alignas(T) unsigned char buf[sizeof(T)];
+            __atomic_load(ptr_, reinterpret_cast<T*>(buf), __kronos_detail::to_builtin_order(order));
+            T out;
+            memcpy(&out, buf, sizeof(T));
+            return out;
+        }
     }
 
     operator T() const noexcept { return load(); }
 
     T exchange(T desired, memory_order order = memory_order_seq_cst) const noexcept {
-        alignas(T) unsigned char buf[sizeof(T)];
-        __atomic_exchange(ptr_, &desired, buf, __kronos_detail::to_builtin_order(order));
-        T out;
-        memcpy(&out, buf, sizeof(T));
-        return out;
+        if constexpr (kHasIntegerStorage) {
+            const Storage des = __kronos_detail::bit_copy<Storage>(desired);
+            const Storage prev = __atomic_exchange_n(reinterpret_cast<Storage*>(ptr_), des, __kronos_detail::to_builtin_order(order));
+            return __kronos_detail::bit_copy<T>(prev);
+        } else {
+            alignas(T) unsigned char buf[sizeof(T)];
+            __atomic_exchange(ptr_, &desired, reinterpret_cast<T*>(buf), __kronos_detail::to_builtin_order(order));
+            T out;
+            memcpy(&out, buf, sizeof(T));
+            return out;
+        }
     }
 
     bool compare_exchange_weak(T& expected, T desired, memory_order success, memory_order failure) const noexcept {
-        return __atomic_compare_exchange(
-            ptr_, &expected, &desired, true,
-            __kronos_detail::to_builtin_order(success),
-            __kronos_detail::to_builtin_order(failure));
+        if constexpr (kHasIntegerStorage) {
+            Storage exp = __kronos_detail::bit_copy<Storage>(expected);
+            const Storage des = __kronos_detail::bit_copy<Storage>(desired);
+            const bool ok = __atomic_compare_exchange_n(
+                reinterpret_cast<Storage*>(ptr_), &exp, des, true,
+                __kronos_detail::to_builtin_order(success),
+                __kronos_detail::to_builtin_order(failure));
+            if (!ok) {
+                expected = __kronos_detail::bit_copy<T>(exp);
+            }
+            return ok;
+        } else {
+            return __atomic_compare_exchange(
+                ptr_, &expected, &desired, true,
+                __kronos_detail::to_builtin_order(success),
+                __kronos_detail::to_builtin_order(failure));
+        }
     }
 
     bool compare_exchange_weak(T& expected, T desired, memory_order order = memory_order_seq_cst) const noexcept {
-        return __atomic_compare_exchange(
-            ptr_, &expected, &desired, true,
-            __kronos_detail::to_builtin_order(order),
-            __kronos_detail::to_failure_order(order));
+        if constexpr (kHasIntegerStorage) {
+            Storage exp = __kronos_detail::bit_copy<Storage>(expected);
+            const Storage des = __kronos_detail::bit_copy<Storage>(desired);
+            const bool ok = __atomic_compare_exchange_n(
+                reinterpret_cast<Storage*>(ptr_), &exp, des, true,
+                __kronos_detail::to_builtin_order(order),
+                __kronos_detail::to_failure_order(order));
+            if (!ok) {
+                expected = __kronos_detail::bit_copy<T>(exp);
+            }
+            return ok;
+        } else {
+            return __atomic_compare_exchange(
+                ptr_, &expected, &desired, true,
+                __kronos_detail::to_builtin_order(order),
+                __kronos_detail::to_failure_order(order));
+        }
     }
 
     bool compare_exchange_strong(T& expected, T desired, memory_order success, memory_order failure) const noexcept {
-        return __atomic_compare_exchange(
-            ptr_, &expected, &desired, false,
-            __kronos_detail::to_builtin_order(success),
-            __kronos_detail::to_builtin_order(failure));
+        if constexpr (kHasIntegerStorage) {
+            Storage exp = __kronos_detail::bit_copy<Storage>(expected);
+            const Storage des = __kronos_detail::bit_copy<Storage>(desired);
+            const bool ok = __atomic_compare_exchange_n(
+                reinterpret_cast<Storage*>(ptr_), &exp, des, false,
+                __kronos_detail::to_builtin_order(success),
+                __kronos_detail::to_builtin_order(failure));
+            if (!ok) {
+                expected = __kronos_detail::bit_copy<T>(exp);
+            }
+            return ok;
+        } else {
+            return __atomic_compare_exchange(
+                ptr_, &expected, &desired, false,
+                __kronos_detail::to_builtin_order(success),
+                __kronos_detail::to_builtin_order(failure));
+        }
     }
 
     bool compare_exchange_strong(T& expected, T desired, memory_order order = memory_order_seq_cst) const noexcept {
-        return __atomic_compare_exchange(
-            ptr_, &expected, &desired, false,
-            __kronos_detail::to_builtin_order(order),
-            __kronos_detail::to_failure_order(order));
+        if constexpr (kHasIntegerStorage) {
+            Storage exp = __kronos_detail::bit_copy<Storage>(expected);
+            const Storage des = __kronos_detail::bit_copy<Storage>(desired);
+            const bool ok = __atomic_compare_exchange_n(
+                reinterpret_cast<Storage*>(ptr_), &exp, des, false,
+                __kronos_detail::to_builtin_order(order),
+                __kronos_detail::to_failure_order(order));
+            if (!ok) {
+                expected = __kronos_detail::bit_copy<T>(exp);
+            }
+            return ok;
+        } else {
+            return __atomic_compare_exchange(
+                ptr_, &expected, &desired, false,
+                __kronos_detail::to_builtin_order(order),
+                __kronos_detail::to_failure_order(order));
+        }
     }
 
     void wait(T old, memory_order order = memory_order_seq_cst) const noexcept {
@@ -555,6 +651,17 @@ if paths_path.exists():
         )
         paths_path.write_text(src, encoding="utf-8")
         print("Patched user/paths.cpp to use Android writable user data directory.")
+
+if paths_h_path.exists():
+    src = paths_h_path.read_text(encoding="utf-8")
+    if "defined(__APPLE__) || defined(__ANDROID__)" not in src:
+        src = src.replace(
+            "#ifdef __APPLE__",
+            "#if defined(__APPLE__) || defined(__ANDROID__)",
+            1
+        )
+        paths_h_path.write_text(src, encoding="utf-8")
+        print("Patched user/paths.h so GetGamePath() uses writable Android GetUserPath().")
 
 if updater_path.exists():
     src = updater_path.read_text(encoding="utf-8")
@@ -827,6 +934,7 @@ if app_cmake.exists():
         )
         s, app_guarded = guard_imported_target_calls(s, "MarathonRecomp", forwarded_host_defs)
         s = replace_add_executable_for_android(s, "MarathonRecomp")
+        s = s.replace("AND NOT MARATHON_RECOMP_FLATPAK", "AND NOT MARATHON_RECOMP_FLATPAK AND NOT ANDROID")
         s += '\nif(ANDROID)\n    marathon_setup_android_thirdparty()\n    include("${CMAKE_SOURCE_DIR}/cmake/AndroidPortTarget.cmake")\n    marathon_configure_android_target(MarathonRecomp)\nendif()\n'
         app_cmake.write_text(s, encoding="utf-8")
         print(f"Patched MarathonRecomp/CMakeLists.txt for Android libMarathonRecomp.so (wrapped {curl_wrapped} desktop call(s), guarded {app_guarded} target_* call(s)).")

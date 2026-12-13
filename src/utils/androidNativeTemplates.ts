@@ -2312,7 +2312,6 @@ if(ANDROID)
         MARATHON_ANDROID_VULKAN_FSR=${p.enableVulkanFsr ? '1' : '0'}
         MARATHON_ANDROID_ADPF_GUARDIAN=${p.enableAdpfThermalGuardian ? '1' : '0'}
         MARATHON_ANDROID_STREAMING_XISO=${p.enableDirectXisoImport ? '1' : '0'}
-        VK_USE_PLATFORM_ANDROID_KHR
     )
 
     # Broad Android ARM64 tuning (ARMv8.2-A with LSE atomics & FP16 for Snapdragon/Dimensity/Exynos/Tensor)

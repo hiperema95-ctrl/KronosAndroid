@@ -446,7 +446,8 @@ jobs:
           fi
 
           cd "${GITHUB_WORKSPACE}/android-port/android"
-          gradle assembleRelease --no-daemon
+          printf 'android.useAndroidX=true\norg.gradle.jvmargs=-Xmx3g\n' > gradle.properties
+          gradle assembleRelease --no-daemon -Pandroid.useAndroidX=true
 
           mkdir -p "${GITHUB_WORKSPACE}/dist-apk"
           APK_SRC="$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)"

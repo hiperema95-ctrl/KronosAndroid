@@ -688,7 +688,7 @@ class KronosActivity : SDLActivity() {
     private fun launchShareSheet(file: File) {
         if (!file.exists()) return
         try {
-            val uri = FileProvider.getUriForFile(this, "\${applicationId}.fileprovider", file)
+            val uri = FileProvider.getUriForFile(this, "\${packageName}.fileprovider", file)
             val intent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_STREAM, uri)
