@@ -2467,6 +2467,17 @@ function(marathon_configure_android_target TARGET_NAME)
         \${MARATHON_ANDROID_FREETYPE_LIB}
     )
 
+    # Prevent ELF symbol preemption on static FFmpeg AArch64 NEON assembly (adrp/add :lo12: in movrel)
+    # and hide static FFmpeg archives from .dynsym without hiding SDL3 or KronosActivity JNI entrypoints.
+    target_link_options(\${TARGET_NAME} PRIVATE
+        "-Wl,-Bsymbolic"
+        "-Wl,--exclude-libs,libavformat.a"
+        "-Wl,--exclude-libs,libavcodec.a"
+        "-Wl,--exclude-libs,libswscale.a"
+        "-Wl,--exclude-libs,libavutil.a"
+        "-Wl,--exclude-libs,libswresample.a"
+    )
+
     # Keep SDL3 JNI entrypoints and SDL_main exported when SDL3 is statically linked into libMarathonRecomp.so
     if(TARGET SDL3-static)
         target_link_options(\${TARGET_NAME} PRIVATE

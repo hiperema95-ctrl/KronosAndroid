@@ -483,7 +483,7 @@ ${secretSection}
             --enable-demuxer=asf,ogg,mov,wav,flac,mp3,xmv,mpegps \\
             --enable-parser=vorbis,h264,aac,flac,opus,mpegaudio,vc1,mpegvideo,mpeg4video \\
             --enable-protocol=file \\
-            --enable-static --disable-shared
+            --enable-pic --enable-static --disable-shared
           make -j"$(nproc)"
           make install
 
