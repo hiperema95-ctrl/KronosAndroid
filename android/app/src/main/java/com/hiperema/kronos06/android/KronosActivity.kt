@@ -331,7 +331,8 @@ class KronosActivity : SDLActivity() {
     }
 
     private fun reportDisplayMetrics() {
-        val disp = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) display else @Suppress("DEPRECATION") windowManager.defaultDisplay
+        @Suppress("DEPRECATION")
+        val disp = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) display else windowManager.defaultDisplay
         var maxHz = 60
         var activeHz = 60
         if (disp != null) {
@@ -351,7 +352,8 @@ class KronosActivity : SDLActivity() {
     }
 
     private fun setPreferredRefreshRate(targetHz: Float) {
-        val disp = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) display else @Suppress("DEPRECATION") windowManager.defaultDisplay
+        @Suppress("DEPRECATION")
+        val disp = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) display else windowManager.defaultDisplay
         if (disp != null) {
             val currentMode = disp.mode
             val bestMode = disp.supportedModes

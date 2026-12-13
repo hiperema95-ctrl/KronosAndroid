@@ -1,0 +1,1326 @@
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang.cmake:23 (include)
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  /usr/local/share/cmake-4.5/Modules/CMakeCInformation.cmake:48 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-1x2ZXp/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+-- Looking for stddef.h - found
+-- Check size of int16_t
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-0bY8um/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-0bY8um/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang.cmake:23 (include)
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  /usr/local/share/cmake-4.5/Modules/CMakeCInformation.cmake:48 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-0bY8um/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+-- Check size of int16_t - done
+-- Check size of uint16_t
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-Gox02W/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-Gox02W/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang.cmake:23 (include)
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  /usr/local/share/cmake-4.5/Modules/CMakeCInformation.cmake:48 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-Gox02W/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+-- Check size of uint16_t - done
+-- Check size of u_int16_t
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-wQuOBD/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-wQuOBD/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang.cmake:23 (include)
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  /usr/local/share/cmake-4.5/Modules/CMakeCInformation.cmake:48 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-wQuOBD/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+-- Check size of u_int16_t - done
+-- Check size of int32_t
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-TfHHVR/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-TfHHVR/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang.cmake:23 (include)
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  /usr/local/share/cmake-4.5/Modules/CMakeCInformation.cmake:48 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-TfHHVR/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+-- Check size of int32_t - done
+-- Check size of uint32_t
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-HPG9Os/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-HPG9Os/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang.cmake:23 (include)
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  /usr/local/share/cmake-4.5/Modules/CMakeCInformation.cmake:48 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-HPG9Os/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+-- Check size of uint32_t - done
+-- Check size of u_int32_t
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-yNZ3Op/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-yNZ3Op/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang.cmake:23 (include)
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  /usr/local/share/cmake-4.5/Modules/CMakeCInformation.cmake:48 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-yNZ3Op/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+-- Check size of u_int32_t - done
+-- Check size of int64_t
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-JpRROf/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-JpRROf/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang.cmake:23 (include)
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  /usr/local/share/cmake-4.5/Modules/CMakeCInformation.cmake:48 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-JpRROf/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+-- Check size of int64_t - done
+-- Check size of short
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-UQYDo3/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-UQYDo3/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang.cmake:23 (include)
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  /usr/local/share/cmake-4.5/Modules/CMakeCInformation.cmake:48 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-UQYDo3/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+-- Check size of short - done
+-- Check size of int
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-DM1gFL/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-DM1gFL/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang.cmake:23 (include)
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  /usr/local/share/cmake-4.5/Modules/CMakeCInformation.cmake:48 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-DM1gFL/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+-- Check size of int - done
+-- Check size of long
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-kOwMej/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-kOwMej/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang.cmake:23 (include)
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  /usr/local/share/cmake-4.5/Modules/CMakeCInformation.cmake:48 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-kOwMej/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+-- Check size of long - done
+-- Check size of long long
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-14Hr49/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-14Hr49/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang.cmake:23 (include)
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang-C.cmake:1 (include)
+  /usr/local/share/cmake-4.5/Modules/CMakeCInformation.cmake:48 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-14Hr49/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+-- Check size of long long - done
+-- Using vendored vorbis + vorbisfile
+-- Configuring vorbis 1.3.7
+-- Using vendored libgme
+-- VGM/GYM: Nuked OPN2 emulator will be used
+-- Zlib-Compressed formats excluded
+-- Performing Test LINKER_SUPPORTS_NO_UNDEFINED
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-aYIf8K/CMakeLists.txt:5 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-aYIf8K/CMakeLists.txt:5 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang.cmake:23 (include)
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  /usr/local/share/cmake-4.5/Modules/CMakeCXXInformation.cmake:48 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-aYIf8K/CMakeLists.txt:5 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+-- Performing Test LINKER_SUPPORTS_NO_UNDEFINED - Success
+-- Performing Test LIBM_NOT_NEEDED
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-qP5oH4/CMakeLists.txt:5 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android-legacy.toolchain.cmake:35 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/android.toolchain.cmake:55 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-qP5oH4/CMakeLists.txt:5 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+CMake Warning (deprecated) at /usr/local/lib/android/sdk/ndk/27.2.12479018/build/cmake/flags.cmake:18 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang.cmake:23 (include)
+  /usr/local/share/cmake-4.5/Modules/Platform/Android-Clang-CXX.cmake:1 (include)
+  /usr/local/share/cmake-4.5/Modules/CMakeCXXInformation.cmake:48 (include)
+  /home/runner/work/KronosAndroid/KronosAndroid/build-android/CMakeFiles/CMakeScratch/TryCompile-qP5oH4/CMakeLists.txt:5 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+-- Performing Test LIBM_NOT_NEEDED - Success
+-- SDL3_mixer backends:
+-- - enabled:  vorbis_vorbisfile gme wave aiff voc au
+-- - disabled: opus vorbis_stb vorbis_tremor flac_libflac flac_drflac mod_xmp mp3_drmp3 mp3_mpg123 midi_fluidsynth midi_timidity wavpack
+-- Plume - Building with backends: Vulkan=1 Metal= D3D12=
+-- Plume - SDL2 Vulkan integration: OFF
+-- Plume - SDL3 Vulkan integration: OFF
+-- Plume - D3D12 Agility SDK: OFF
+-- Plume - Building examples: OFF
+-- Generating version information...
+-- Build: v1.0.1
+-- Creating /home/runner/work/KronosAndroid/KronosAndroid/build-android/MarathonRecomp/generated/version.h
+-- Creating /home/runner/work/KronosAndroid/KronosAndroid/build-android/MarathonRecomp/generated/version.cpp
+-- Configuring done (14.0s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/runner/work/KronosAndroid/KronosAndroid/build-android
+[0/2] Re-checking globbed directories...
+[1/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/DistanceMapping.cpp.o
+[2/806] Building C object thirdparty/SDL_mixer/external/ogg-build/CMakeFiles/ogg.dir/src/bitwise.c.o
+[3/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/EdgeHolder.cpp.o
+[4/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/Projection.cpp.o
+[5/806] Building C object thirdparty/SDL_mixer/external/ogg-build/CMakeFiles/ogg.dir/src/framing.c.o
+[6/806] Generating shader
+Extraction complete!
+Extraction complete!
+Extraction complete!
+[7/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/Contour.cpp.o
+[8/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/Scanline.cpp.o
+[9/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/edge-segments.cpp.o
+[10/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/Shape.cpp.o
+[11/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/equation-solver.cpp.o
+[12/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/edge-selectors.cpp.o
+[13/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/MSDFErrorCorrection.cpp.o
+[14/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/contour-combiners.cpp.o
+[15/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/export-svg.cpp.o
+[16/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/render-sdf.cpp.o
+[17/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/msdf-error-correction.cpp.o
+[18/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/save-fl32.cpp.o
+[19/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/save-tiff.cpp.o
+[20/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/save-bmp.cpp.o
+[21/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/save-rgba.cpp.o
+[22/806] Linking C static library thirdparty/SDL_mixer/external/ogg-build/libogg.a
+[23/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/edge-coloring.cpp.o
+[24/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/mdct.c.o
+[25/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/rasterization.cpp.o
+[26/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/msdfgen.cpp.o
+[27/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/window.c.o
+[28/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/envelope.c.o
+[29/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/block.c.o
+[30/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/lsp.c.o
+[31/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/lpc.c.o
+[32/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/analysis.c.o
+[33/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/synthesis.c.o
+[34/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/smallft.c.o
+[35/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/info.c.o
+[36/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/floor1.c.o
+[37/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/floor0.c.o
+[38/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/registry.c.o
+[39/806] Building CXX object thirdparty/msdf-atlas-gen/msdfgen/CMakeFiles/msdfgen-core.dir/core/sdf-error-estimation.cpp.o
+[40/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/mapping0.c.o
+[41/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/codebook.c.o
+[42/806] Building C object thirdparty/SDL_mixer/external/vorbis-build/lib/CMakeFiles/vorbis.dir/lookup.c.o
+[42/806] Generating generated/ppc/ppc_config.h, generated/ppc/ppc_context.h, generated/ppc/ppc_func_mapping.cpp, generated/ppc/ppc_recomp_shared.h, generated/ppc/ppc_recomp.0.cpp, generated/ppc/ppc_recomp.1.cpp, generated/ppc/ppc_recomp.2.cpp, generated/ppc/ppc_recomp.3.cpp, generated/ppc/ppc_recomp.4.cpp, generated/ppc/ppc_recomp.5.cpp, generated/ppc/ppc_recomp.6.cpp, generated/ppc/ppc_recomp.7.cpp, generated/ppc/ppc_recomp.8.cpp, generated/ppc/ppc_recomp.9.cpp, generated/ppc/ppc_recomp.10.cpp, generated/ppc/ppc_recomp.11.cpp, generated/ppc/ppc_recomp.12.cpp, generated/ppc/ppc_recomp.13.cpp, generated/ppc/ppc_recomp.14.cpp, generated/ppc/ppc_recomp.15.cpp, generated/ppc/ppc_recomp.16.cpp, generated/ppc/ppc_recomp.17.cpp, generated/ppc/ppc_recomp.18.cpp, generated/ppc/ppc_recomp.19.cpp, generated/ppc/ppc_recomp.20.cpp, generated/ppc/ppc_recomp.21.cpp, generated/ppc/ppc_recomp.22.cpp, generated/ppc/ppc_recomp.23.cpp, generated/ppc/ppc_recomp.24.cpp, generated/ppc/ppc_recomp.25.cpp, generated/ppc/ppc_recomp.26.
+Recompiling functions... 0.0026865832%
+Recompiling functions... 5.504809%
+Recompiling functions... 11.006931%
+Recompiling functions... 16.509052%
+Recompiling functions... 22.011175%
+Recompiling functions... 27.513298%
+Recompiling functions... 33.015423%
+Recompiling functions... 38.517544%
+Recompiling functions... 44.019665%
+Recompiling functions... 49.52179%
+Recompiling functions... 55.02391%
+Recompiling functions... 60.52603%
+Recompiling functions... 66.02815%
+Recompiling functions... 71.53027%
+Recompiling functions... 77.0324%
+Recompiling functions... 82.53452%
+Recompiling functions... 88.036644%
+Recompiling functions... 93.538765%
+Recompiling functions... 99.04089%
+Recompiling functions... 100%
+[51/806] Building C object xenon-thirdparty/disasm/CMakeFiles/disasm.dir/ppc-dis.c.o
+/home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/tools/XenonRecomp/thirdparty/disasm/ppc-dis.c:5768:61: warning: format specifies type 'unsigned long long' but the argument has type 'bfd_vma' (aka 'unsigned long') [-Wformat]
+ 5768 |                 stream = stream + sprintf(stream, "0x%llx", memaddr + value);
+      |                                                      ~~~~   ^~~~~~~~~~~~~~~
+      |                                                      %lx
+/home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/tools/XenonRecomp/thirdparty/disasm/ppc-dis.c:5770:61: warning: format specifies type 'unsigned long long' but the argument has type 'bfd_vma' (aka 'unsigned long') [-Wformat]
+ 5770 |                 stream = stream + sprintf(stream, "0x%llx", (bfd_vma)value & 0xffffffff);
+      |                                                      ~~~~   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                      %lx
+2 warnings generated.
+[114/806] Building C object xenon-thirdparty/xxHash/cmake_unofficial/CMakeFiles/xxhash.dir/__/xxhash.c.o
+[115/806] Generating generated/shader/shader_cache.cpp
+Recompiling shaders with 4 threads
+Recompiling shaders... 1.0905125%
+Recompiling shaders... 2.181025%
+Recompiling shaders... 3.2715375%
+Recompiling shaders... 4.36205%
+Recompiling shaders... 5.452563%
+Recompiling shaders... 6.543075%
+Recompiling shaders... 7.633588%
+Recompiling shaders... 8.7241%
+Recompiling shaders... 9.814612%
+Recompiling shaders... 10.905126%
+Recompiling shaders... 11.995638%
+Recompiling shaders... 13.08615%
+Recompiling shaders... 14.176663%
+Recompiling shaders... 15.267176%
+Recompiling shaders... 16.357689%
+Recompiling shaders... 17.4482%
+Recompiling shaders... 18.538713%
+Recompiling shaders... 19.629225%
+Recompiling shaders... 20.719738%
+Recompiling shaders... 21.810251%
+Recompiling shaders... 22.900763%
+Recompiling shaders... 23.991276%
+Recompiling shaders... 25.081789%
+Recompiling shaders... 26.1723%
+Recompiling shaders... 27.262814%
+Recompiling shaders... 28.353327%
+Recompiling shaders... 29.44384%
+Recompiling shaders... 30.534351%
+Recompiling shaders... 31.624863%
+Recompiling shaders... 32.715378%
+Recompiling shaders... 33.80589%
+Recompiling shaders... 34.8964%
+Recompiling shaders... 35.986916%
+Recompiling shaders... 37.077427%
+Recompiling shaders... 38.16794%
+Recompiling shaders... 39.25845%
+Recompiling shaders... 40.348965%
+Recompiling shaders... 41.439476%
+Recompiling shaders... 42.529987%
+Recompiling shaders... 43.620502%
+Recompiling shaders... 44.711014%
+Recompiling shaders... 45.801525%
+Recompiling shaders... 46.892036%
+Recompiling shaders... 47.98255%
+Recompiling shaders... 49.073063%
+Recompiling shaders... 50.163578%
+Recompiling shaders... 51.25409%
+Recompiling shaders... 52.3446%
+Recompiling shaders... 53.435116%
+Recompiling shaders... 54.525627%
+Recompiling shaders... 55.616142%
+Recompiling shaders... 56.706654%
+Recompiling shaders... 57.797165%
+Recompiling shaders... 58.88768%
+Recompiling shaders... 59.978188%
+Recompiling shaders... 61.068703%
+Recompiling shaders... 62.159218%
+Recompiling shaders... 63.249725%
+Recompiling shaders... 64.34024%
+Recompiling shaders... 65.430756%
+Recompiling shaders... 66.52126%
+Recompiling shaders... 67.61178%
+Recompiling shaders... 68.70229%
+Recompiling shaders... 69.7928%
+Recompiling shaders... 70.883316%
+Recompiling shaders... 71.97383%
+Recompiling shaders... 73.06434%
+Recompiling shaders... 74.154854%
+Recompiling shaders... 75.24536%
+Recompiling shaders... 76.33588%
+Recompiling shaders... 77.42639%
+Recompiling shaders... 78.5169%
+Recompiling shaders... 79.607414%
+Recompiling shaders... 80.69793%
+Recompiling shaders... 81.78844%
+Recompiling shaders... 82.87895%
+Recompiling shaders... 83.96947%
+Recompiling shaders... 85.059975%
+Recompiling shaders... 86.15049%
+Recompiling shaders... 87.241005%
+Recompiling shaders... 88.33151%
+Recompiling shaders... 89.42203%
+Recompiling shaders... 90.512535%
+Recompiling shaders... 91.60305%
+Recompiling shaders... 92.693565%
+Recompiling shaders... 93.78407%
+Recompiling shaders... 94.87459%
+Recompiling shaders... 95.9651%
+Recompiling shaders... 97.05561%
+Recompiling shaders... 98.146126%
+Recompiling shaders... 99.23664%
+Recompiling shaders... 99.890945%
+Creating shader cache...
+Compressing DXIL cache...
+Compressing SPIRV cache...
+[180/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/SDL_assert.c.o
+[182/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/SDL_guid.c.o
+[183/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/SDL_hints.c.o
+[184/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/SDL_list.c.o
+[185/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/SDL_hashtable.c.o
+[186/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/SDL_properties.c.o
+[187/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/SDL_log.c.o
+[188/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/atomic/SDL_atomic.c.o
+[189/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/atomic/SDL_spinlock.c.o
+[190/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/SDL_utils.c.o
+[191/806] Building CXX object thirdparty/msdf-atlas-gen/CMakeFiles/msdf-atlas-gen.dir/msdf-atlas-gen/json-export.cpp.o
+[192/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/audio/SDL_audiodev.c.o
+[193/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/audio/SDL_audio.c.o
+[194/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/audio/SDL_audioqueue.c.o
+[195/806] Building CXX object thirdparty/msdf-atlas-gen/CMakeFiles/msdf-atlas-gen.dir/msdf-atlas-gen/shadron-preview-generator.cpp.o
+[196/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/audio/SDL_audioresample.c.o
+[197/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/audio/SDL_mixer.c.o
+[198/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/audio/SDL_audiocvt.c.o
+[199/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/audio/SDL_audiotypecvt.c.o
+[200/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/core/SDL_core_unsupported.c.o
+[201/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/cpuinfo/SDL_cpuinfo.c.o
+[202/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_categories.c.o
+[203/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_clipboardevents.c.o
+[204/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/audio/SDL_wave.c.o
+[205/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_displayevents.c.o
+[206/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_dropevents.c.o
+[207/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_eventwatch.c.o
+[208/806] Building CXX object thirdparty/msdf-atlas-gen/CMakeFiles/msdf-atlas-gen.dir/msdf-atlas-gen/utf8.cpp.o
+[209/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/dynapi/SDL_dynapi.c.o
+[210/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_keysym_to_keycode.c.o
+[211/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/cmake_pch.hxx.pch
+[212/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_keysym_to_scancode.c.o
+[213/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_keyboard.c.o
+[214/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_quit.c.o
+[215/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_scancode_tables.c.o
+[216/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/camera/SDL_camera.c.o
+[217/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_keymap.c.o
+[218/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_events.c.o
+[219/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/imKStoUCS.c.o
+[220/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_pen.c.o
+[221/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_touch.c.o
+[222/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_windowevents.c.o
+[223/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/filesystem/SDL_filesystem.c.o
+[224/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/hidapi/SDL_hidapi.c.o
+[225/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/io/SDL_asyncio.c.o
+[226/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/haptic/SDL_haptic.c.o
+[227/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/io/generic/SDL_asyncio_generic.c.o
+[228/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/io/SDL_iostream.c.o
+[229/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/events/SDL_mouse.c.o
+[230/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/locale/SDL_locale.c.o
+[231/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/SDL_steam_virtual_gamepad.c.o
+[232/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/controller_type.c.o
+[233/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/misc/SDL_libusb.c.o
+[234/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/main/SDL_runapp.c.o
+[235/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/main/SDL_main_callbacks.c.o
+[236/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/misc/SDL_url.c.o
+[237/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/power/SDL_power.c.o
+[238/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/SDL_render_unsupported.c.o
+[239/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/direct3d/SDL_render_d3d.c.o
+[240/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/direct3d/SDL_shaders_d3d.c.o
+[241/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/direct3d11/SDL_render_d3d11.c.o
+[242/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/direct3d11/SDL_shaders_d3d11.c.o
+[243/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/SDL_yuv_sw.c.o
+[244/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/direct3d12/SDL_render_d3d12.c.o
+[245/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/direct3d12/SDL_shaders_d3d12.c.o
+[246/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/gpu/SDL_pipeline_gpu.c.o
+[247/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/gpu/SDL_shaders_gpu.c.o
+[248/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/ngage/SDL_render_ngage.c.o
+[249/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/opengl/SDL_render_gl.c.o
+[250/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/gpu/SDL_render_gpu.c.o
+[251/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/gpu/SDL_gpu.c.o
+[252/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/opengl/SDL_shaders_gl.c.o
+[253/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/ps2/SDL_render_ps2.c.o
+[254/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/opengles2/SDL_shaders_gles2.c.o
+[255/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/psp/SDL_render_psp.c.o
+[256/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/SDL_gamepad.c.o
+[257/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/SDL_joystick.c.o
+[258/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/opengles2/SDL_render_gles2.c.o
+[259/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/software/SDL_blendpoint.c.o
+[260/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/software/SDL_drawline.c.o
+[261/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/software/SDL_drawpoint.c.o
+[262/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/vitagxm/SDL_render_vita_gxm.c.o
+[263/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/vitagxm/SDL_render_vita_gxm_memory.c.o
+[264/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/vitagxm/SDL_render_vita_gxm_tools.c.o
+[265/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/software/SDL_render_sw.c.o
+[266/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/vulkan/SDL_shaders_vulkan.c.o
+[267/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/sensor/SDL_sensor.c.o
+[268/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_crc16.c.o
+[269/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/software/SDL_blendfillrect.c.o
+[270/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_crc32.c.o
+[271/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_iconv.c.o
+[272/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_getenv.c.o
+[273/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_memcpy.c.o
+[274/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_malloc.c.o
+[275/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_memmove.c.o
+[276/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/SDL_render.c.o
+[277/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_mslibc.c.o
+[278/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_memset.c.o
+[279/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_murmur3.c.o
+[280/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_random.c.o
+[281/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_stdlib.c.o
+[282/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/software/SDL_triangle.c.o
+[283/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_strtokr.c.o
+[284/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/storage/SDL_storage.c.o
+[285/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/thread/SDL_thread.c.o
+[286/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/time/SDL_time.c.o
+[287/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/timer/SDL_timer.c.o
+[288/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/vulkan/SDL_render_vulkan.c.o
+[289/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_blit.c.o
+[290/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_qsort.c.o
+[291/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/stdlib/SDL_string.c.o
+[292/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/render/software/SDL_blendline.c.o
+[293/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_1.c.o
+[294/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_copy.c.o
+[295/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_0.c.o
+[296/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_bmp.c.o
+[297/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_RLEaccel.c.o
+[298/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_clipboard.c.o
+[299/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_slow.c.o
+[300/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_N.c.o
+[301/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_fillrect.c.o
+[302/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_egl.c.o
+[303/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_A.c.o
+[304/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_pixels.c.o
+[305/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_rect.c.o
+[306/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_rotate.c.o
+[307/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_video_unsupported.c.o
+[308/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_stretch.c.o
+[309/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_vulkan_utils.c.o
+[310/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/yuv2rgb/yuv_rgb_lsx.c.o
+[311/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/yuv2rgb/yuv_rgb_sse.c.o
+[312/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_video.c.o
+[313/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_surface.c.o
+[314/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_yuv.c.o
+[315/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/e_atan2.c.o
+[316/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/e_exp.c.o
+[317/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/e_fmod.c.o
+[318/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/e_log10.c.o
+[319/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/e_log.c.o
+[320/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/e_pow.c.o
+[321/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/e_rem_pio2.c.o
+[322/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/k_cos.c.o
+[323/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/e_sqrt.c.o
+[324/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/k_sin.c.o
+[325/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/s_atan.c.o
+[326/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/k_tan.c.o
+[327/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/s_copysign.c.o
+[328/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/s_cos.c.o
+[329/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/k_rem_pio2.c.o
+[330/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/s_fabs.c.o
+[331/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/s_isinf.c.o
+[332/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/s_isnan.c.o
+[333/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/s_isinff.c.o
+[334/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/s_floor.c.o
+[335/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/s_isnanf.c.o
+[336/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/s_scalbn.c.o
+[337/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/s_modf.c.o
+[338/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/s_sin.c.o
+[339/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/libm/s_tan.c.o
+[340/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/camera/dummy/SDL_camera_dummy.c.o
+[341/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/audio/dummy/SDL_dummyaudio.c.o
+[342/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/audio/disk/SDL_diskaudio.c.o
+[343/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/loadso/dlopen/SDL_sysloadso.c.o
+[344/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/dummy/SDL_nullframebuffer.c.o
+[345/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/dummy/SDL_nullevents.c.o
+[346/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/yuv2rgb/yuv_rgb_std.c.o
+[347/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/misc/android/SDL_sysurl.c.o
+[348/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/dummy/SDL_nullvideo.c.o
+[349/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/audio/openslES/SDL_openslES.c.o
+[350/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/virtual/SDL_virtualjoystick.c.o
+[351/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/audio/aaudio/SDL_aaudio.c.o
+[352/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/filesystem/android/SDL_sysfilesystem.c.o
+[353/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/haptic/android/SDL_syshaptic.c.o
+[354/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/filesystem/posix/SDL_sysfsops.c.o
+[355/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_combined.c.o
+[356/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_8bitdo.c.o
+[357/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/core/android/SDL_android.c.o
+[358/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_flydigi.c.o
+[359/806] Building CXX object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/hidapi/android/hid.cpp.o
+[360/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_lg4ff.c.o
+[361/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_gamecube.c.o
+[362/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_luna.c.o
+[363/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_gip.c.o
+[364/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_rumble.c.o
+[365/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_ps3.c.o
+[366/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_shield.c.o
+[367/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_ps5.c.o
+[368/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_ps4.c.o
+[369/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_sinput.c.o
+[370/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_blit_auto.c.o
+[371/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_stadia.c.o
+[372/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_steam_hori.c.o
+[373/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_steam_triton.c.o
+[374/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_switch2.c.o
+[375/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_steamdeck.c.o
+[376/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_steam.c.o
+[377/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360.c.o
+[378/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_xbox360w.c.o
+[379/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_xboxone.c.o
+[380/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_wii.c.o
+[381/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_zuiki.c.o
+[382/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/haptic/hidapi/SDL_hidapihaptic.c.o
+[383/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapi_switch.c.o
+[384/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/SDL_stb.c.o
+[385/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/power/android/SDL_syspower.c.o
+[386/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/time/unix/SDL_systime.c.o
+[387/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/locale/android/SDL_syslocale.c.o
+[388/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/timer/unix/SDL_systimer.c.o
+[389/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_report_descriptor.c.o
+[390/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/android/SDL_sysjoystick.c.o
+[391/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/sensor/android/SDL_androidsensor.c.o
+/home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/thirdparty/SDL/src/sensor/android/SDL_androidsensor.c:140:26: warning: 'ASensorManager_getInstance' is deprecated: first deprecated in Android 26 - Use ASensorManager_getInstanceForPackage instead [-Wdeprecated-declarations]
+  140 |     SDL_sensor_manager = ASensorManager_getInstance();
+      |                          ^
+/usr/local/lib/android/sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/android/sensor.h:751:17: note: 'ASensorManager_getInstance' has been explicitly marked deprecated here
+  751 | ASensorManager* ASensorManager_getInstance()
+      |                 ^
+1 warning generated.
+[392/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/android/SDL_androidclipboard.c.o
+[393/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/joystick/hidapi/SDL_hidapijoystick.c.o
+[394/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/android/SDL_androidevents.c.o
+[395/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/android/SDL_androidgl.c.o
+[396/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/android/SDL_androidmessagebox.c.o
+[397/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/android/SDL_androidmouse.c.o
+[398/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/camera/android/SDL_camera_android.c.o
+[399/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/android/SDL_androidkeyboard.c.o
+[400/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/android/SDL_androidpen.c.o
+[401/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/android/SDL_androidtouch.c.o
+[402/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/thread/pthread/SDL_sysmutex.c.o
+[403/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/haptic/hidapi/SDL_hidapihaptic_lg4ff.c.o
+[404/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/android/SDL_androidwindow.c.o
+[405/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/thread/pthread/SDL_systhread.c.o
+[406/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/android/SDL_androidvulkan.c.o
+[407/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/thread/pthread/SDL_systls.c.o
+[408/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/android/SDL_androidvideo.c.o
+[409/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/thread/pthread/SDL_sysrwlock.c.o
+[410/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/dialog/SDL_dialog.c.o
+[411/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/thread/pthread/SDL_syscond.c.o
+[412/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/thread/pthread/SDL_syssem.c.o
+[413/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/dialog/android/SDL_androiddialog.c.o
+[414/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/dialog/unix/SDL_zenitymessagebox.c.o
+[415/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/process/SDL_process.c.o
+[416/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/dialog/SDL_dialog_utils.c.o
+[417/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/offscreen/SDL_offscreenevents.c.o
+[418/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/offscreen/SDL_offscreenframebuffer.c.o
+[419/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/offscreen/SDL_offscreenvideo.c.o
+[420/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/offscreen/SDL_offscreenopengles.c.o
+[421/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/tray/SDL_tray_utils.c.o
+[422/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/tray/dummy/SDL_tray.c.o
+[423/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/offscreen/SDL_offscreenwindow.c.o
+[424/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/process/dummy/SDL_dummyprocess.c.o
+[425/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/storage/generic/SDL_genericstorage.c.o
+[426/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/main/generic/SDL_sysmain_callbacks.c.o
+[427/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/video/offscreen/SDL_offscreenvulkan.c.o
+[428/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_aiff.c.o
+[429/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_drflac.c.o
+[430/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_drmp3.c.o
+[431/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_flac.c.o
+[432/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_fluidsynth.c.o
+[433/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/SDL_mixer_metadata_tags.c.o
+[434/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_au.c.o
+[435/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/SDL_mixer_spatialization.c.o
+[436/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_mpg123.c.o
+[437/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_opus.c.o
+[438/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_stb_vorbis.c.o
+[439/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_timidity.c.o
+[440/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_raw.c.o
+[441/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_gme.c.o
+[442/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_sinewave.c.o
+[443/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_wavpack.c.o
+[444/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_xmp.c.o
+[445/806] Linking C static library thirdparty/SDL_mixer/external/vorbis-build/lib/libvorbisfile.a
+[446/806] Linking CXX static library thirdparty/SDL_mixer/external/libgme-build/gme/libgme.a
+[447/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_voc.c.o
+[448/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_vorbis.c.o
+[449/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/SDL_mixer.c.o
+[450/806] Building C object thirdparty/SDL_mixer/CMakeFiles/SDL3_mixer-static.dir/src/decoder_wav.c.o
+[451/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_func_mapping.cpp.o
+[452/806] Building C object thirdparty/SDL/CMakeFiles/SDL3-static.dir/src/gpu/vulkan/SDL_gpu_vulkan.c.o
+[453/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.0.cpp.o
+[454/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.4.cpp.o
+[455/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.1.cpp.o
+[456/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.5.cpp.o
+[457/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.2.cpp.o
+[458/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.3.cpp.o
+[459/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.6.cpp.o
+[460/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.9.cpp.o
+[461/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.8.cpp.o
+[462/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.10.cpp.o
+[463/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.7.cpp.o
+[464/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.11.cpp.o
+[465/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.12.cpp.o
+[466/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.13.cpp.o
+[467/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.15.cpp.o
+[468/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.14.cpp.o
+[469/806] Building CXX object thirdparty/plume/CMakeFiles/plume.dir/plume_vulkan.cpp.o
+[470/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.16.cpp.o
+[471/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.19.cpp.o
+[472/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.21.cpp.o
+[473/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.20.cpp.o
+[474/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.17.cpp.o
+[475/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.18.cpp.o
+[476/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.22.cpp.o
+[477/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.23.cpp.o
+[480/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.27.cpp.o
+[481/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.26.cpp.o
+[482/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.25.cpp.o
+[483/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.29.cpp.o
+[484/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.30.cpp.o
+[485/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.32.cpp.o
+[486/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.31.cpp.o
+[487/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.33.cpp.o
+[488/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.36.cpp.o
+[489/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.37.cpp.o
+[490/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.35.cpp.o
+[491/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.34.cpp.o
+[492/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.38.cpp.o
+[493/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.39.cpp.o
+[494/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.41.cpp.o
+[495/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.40.cpp.o
+[496/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.42.cpp.o
+[497/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.44.cpp.o
+[498/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.43.cpp.o
+[499/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.45.cpp.o
+[500/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.48.cpp.o
+[501/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.47.cpp.o
+[502/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.51.cpp.o
+[503/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.52.cpp.o
+[504/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.46.cpp.o
+[505/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.53.cpp.o
+[506/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.50.cpp.o
+[507/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.49.cpp.o
+[508/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.54.cpp.o
+[509/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.55.cpp.o
+[510/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.57.cpp.o
+[511/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.59.cpp.o
+[512/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.56.cpp.o
+[513/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.58.cpp.o
+[514/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.60.cpp.o
+[515/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.66.cpp.o
+[516/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.63.cpp.o
+[517/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.64.cpp.o
+[518/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.65.cpp.o
+[519/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.61.cpp.o
+[520/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.62.cpp.o
+[521/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.70.cpp.o
+[522/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.72.cpp.o
+[523/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.68.cpp.o
+[524/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.67.cpp.o
+[525/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.71.cpp.o
+[526/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.75.cpp.o
+[527/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.74.cpp.o
+[528/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.73.cpp.o
+[529/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.76.cpp.o
+[530/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.77.cpp.o
+[531/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.78.cpp.o
+[532/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.79.cpp.o
+[533/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.80.cpp.o
+[534/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.81.cpp.o
+[535/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.69.cpp.o
+[536/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.82.cpp.o
+[537/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.83.cpp.o
+[538/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.85.cpp.o
+[539/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.84.cpp.o
+[540/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.86.cpp.o
+[541/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.89.cpp.o
+[542/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.87.cpp.o
+[543/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.88.cpp.o
+[544/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.90.cpp.o
+[545/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.91.cpp.o
+[546/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.92.cpp.o
+[547/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.93.cpp.o
+[548/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.94.cpp.o
+[549/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.99.cpp.o
+[550/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.96.cpp.o
+[551/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.95.cpp.o
+[552/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.98.cpp.o
+[553/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.97.cpp.o
+[554/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.103.cpp.o
+[555/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.100.cpp.o
+[556/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.102.cpp.o
+[557/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.101.cpp.o
+[558/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.104.cpp.o
+[559/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.109.cpp.o
+[560/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.105.cpp.o
+[561/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.110.cpp.o
+[562/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.111.cpp.o
+[563/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.112.cpp.o
+[564/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.106.cpp.o
+[565/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.116.cpp.o
+[566/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.115.cpp.o
+[567/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.118.cpp.o
+[568/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.117.cpp.o
+[569/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.107.cpp.o
+[570/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.120.cpp.o
+[571/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.113.cpp.o
+[572/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.121.cpp.o
+[573/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.119.cpp.o
+[574/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.122.cpp.o
+[575/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.114.cpp.o
+[576/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.123.cpp.o
+[577/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.124.cpp.o
+[578/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.108.cpp.o
+[579/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.126.cpp.o
+[580/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.127.cpp.o
+[581/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.130.cpp.o
+[582/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.129.cpp.o
+[583/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.125.cpp.o
+[584/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.131.cpp.o
+[585/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.134.cpp.o
+[586/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.135.cpp.o
+[587/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.128.cpp.o
+[588/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.137.cpp.o
+[589/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.136.cpp.o
+[590/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.133.cpp.o
+[591/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.142.cpp.o
+[592/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.143.cpp.o
+[593/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.132.cpp.o
+[594/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.140.cpp.o
+[595/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.138.cpp.o
+[596/806] Linking CXX static library xenon-thirdparty/fmt/libfmt.a
+[597/806] Linking C static library xenon-thirdparty/xxHash/cmake_unofficial/libxxhash.a
+[598/806] Linking CXX static library xenon-utils/libXenonUtils.a
+[599/806] Linking C static library zstd/lib/libzstd.a
+[600/806] Linking CXX static library thirdparty/msdf-atlas-gen/libmsdf-atlas-gen.a
+[601/806] Linking C static library thirdparty/o1heap/libo1heap.a
+[602/806] Linking CXX static library thirdparty/SDL/libSDL3.a
+[603/806] Linking CXX static library thirdparty/SDL_mixer/libSDL3_mixer.a
+[604/806] Linking CXX static library thirdparty/plume/libplume.a
+[605/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.141.cpp.o
+[606/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.139.cpp.o
+[607/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/shader/shader_cache.cpp.o
+[608/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.144.cpp.o
+[609/806] Building CXX object MarathonRecompLib/CMakeFiles/MarathonRecompLib.dir/generated/ppc/ppc_recomp.145.cpp.o
+[610/806] Linking CXX static library MarathonRecompLib/libMarathonRecompLib.a
+[611/806] Generating generated/gpu/shader/hlsl/copy_vs.hlsl.spirv.h
+[612/806] Generating generated/gpu/shader/hlsl/copy_depth_ps.hlsl.spirv.h
+[613/806] Generating generated/gpu/shader/hlsl/copy_color_ps.hlsl.spirv.h
+[614/806] Generating generated/gpu/shader/hlsl/conditional_survey_ps.hlsl.spirv.h
+[615/806] Generating generated/gpu/shader/hlsl/downsample_ps.hlsl.spirv.h
+[616/806] Generating generated/gpu/shader/hlsl/imgui_vs.hlsl.spirv.h
+[617/806] Generating generated/gpu/shader/hlsl/enhanced_burnout_blur_vs.hlsl.spirv.h
+[618/806] Generating generated/gpu/shader/hlsl/movie_ps.hlsl.spirv.h
+[619/806] Generating generated/gpu/shader/hlsl/gamma_correction_ps.hlsl.spirv.h
+[620/806] Generating generated/gpu/shader/hlsl/enhanced_burnout_blur_ps.hlsl.spirv.h
+[621/806] Generating generated/gpu/shader/hlsl/resolve_msaa_color_2x.hlsl.spirv.h
+[622/806] Generating generated/gpu/shader/hlsl/resolve_msaa_color_4x.hlsl.spirv.h
+[623/806] Generating generated/gpu/shader/hlsl/resolve_msaa_depth_2x.hlsl.spirv.h
+[624/806] Generating generated/gpu/shader/hlsl/resolve_msaa_depth_4x.hlsl.spirv.h
+[625/806] Generating generated/gpu/shader/hlsl/resolve_msaa_color_8x.hlsl.spirv.h
+[626/806] Generating generated/gpu/shader/hlsl/resolve_msaa_depth_8x.hlsl.spirv.h
+[627/806] Generating generated/gpu/shader/hlsl/imgui_ps.hlsl.spirv.h
+[628/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/common/button_window.dds...
+[629/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/common/controller.dds...
+[630/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/common/kbm.dds...
+[631/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/bc_diff/button_bc_diff.bin...
+[632/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/common/main_menu1.dds...
+[633/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/common/main_menu8.dds...
+[634/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/common/arrow.dds...
+[635/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/common/window.dds...
+[636/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/common/select_arrow.dds...
+[637/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/font/im_font_atlas.bin...
+[638/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/common/main_menu9.dds...
+[639/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/res/csd_modifiers.json...
+[640/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/common/main_menu7.dds...
+[641/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/installer/install_001.dds...
+[642/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/installer/install_003.dds...
+[643/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/installer/install_004.dds...
+[644/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/installer/install_002.dds...
+[645/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/installer/install_005.dds...
+[646/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/game_icon.bmp...
+[647/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/music/installer.ogg...
+[648/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/sounds/window_open.ogg...
+[649/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/installer/install_006.dds...
+[650/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/sounds/window_close.ogg...
+[651/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/sounds/cursor.ogg...
+[652/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/sounds/move.ogg...
+[653/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/sounds/deside.ogg...
+[654/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/installer/install_007.dds...
+[655/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/sounds/main_deside.ogg...
+[656/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/sounds/cannot_deside.ogg...
+[657/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/installer/install_008.dds...
+[658/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/images/common/sonicnext-dev.dds...
+[659/806] Generating binary header for /home/runner/work/KronosAndroid/KronosAndroid/MarathonRecomp-Upstream/MarathonRecomp/../MarathonRecompResources/font/im_font_atlas.dds...
+[660/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/__/thirdparty/imgui/backends/imgui_impl_sdl3.cpp.o
+[661/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/__/thirdparty/imgui/imgui_tables.cpp.o
+[662/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/__/thirdparty/imgui/imgui_widgets.cpp.o
+[663/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/__/thirdparty/imgui/imgui_demo.cpp.o
+[664/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/__/thirdparty/implot/implot.cpp.o
+[665/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/__/thirdparty/implot/implot_demo.cpp.o
+[666/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/bc_diff/button_bc_diff.bin.c.o
+[667/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/font/im_font_atlas.bin.c.o
+[668/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/cmake_pch.hxx.pch
+[669/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/__/thirdparty/imgui/imgui_draw.cpp.o
+[670/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/__/thirdparty/imgui/imgui.cpp.o
+[671/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/__/tools/XenosRecomp/thirdparty/smol-v/source/smolv.cpp.o
+[672/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/preload_executable.cpp.o
+[673/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/exports.cpp.o
+[674/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/sdl_listener.cpp.o
+[675/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/generated/version.cpp.o
+[676/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/font/im_font_atlas.dds.c.o
+[677/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/kernel/xdm.cpp.o
+[678/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/kernel/heap.cpp.o
+[679/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/kernel/memory.cpp.o
+[680/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/app.cpp.o
+[681/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/main.cpp.o
+[682/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/kernel/misc.cpp.o
+[683/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/kernel/imports.cpp.o
+[684/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/stdafx.cpp.o
+[685/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/kernel/xam.cpp.o
+[686/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/kernel/io/file_system.cpp.o
+[687/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/locale/achievement_locale.cpp.o
+[688/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/gpu/render_resolution.cpp.o
+[689/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/cpu/guest_thread.cpp.o
+[690/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/gpu/guest_convert.cpp.o
+[691/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/gpu/resources.cpp.o
+[692/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/locale/locale.cpp.o
+[693/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/gpu/guest_shader.cpp.o
+[694/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/gpu/vertex_declaration.cpp.o
+[695/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/gpu/guest_device.cpp.o
+[696/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/gpu/surface_variant.cpp.o
+[697/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/gpu/pipeline.cpp.o
+[698/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/gpu/imgui/imgui_common.cpp.o
+[699/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/gpu/texture_loader.cpp.o
+[700/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/gpu/imgui/imgui_font_builder.cpp.o
+[701/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/locale/config_locale.cpp.o
+[702/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/apu/audio.cpp.o
+[703/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/apu/embedded_player.cpp.o
+[704/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/gpu/pipeline_precompile.cpp.o
+[705/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/apu/xma_decoder.cpp.o
+[706/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/apu/driver/sdl3_driver.cpp.o
+[707/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/hid/hid.cpp.o
+[708/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/gpu/imgui/imgui_snapshot.cpp.o
+[709/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/hid/peripheral/peripheral_manager.cpp.o
+[710/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/hid/peripheral/peripheral_observer.cpp.o
+[711/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/hid/peripheral/peripheral_user.cpp.o
+[712/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/camera_patches.cpp.o
+[713/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/hid/driver/sdl/peripheral/peripheral_manager_sdl.cpp.o
+[714/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/audio_patches.cpp.o
+[715/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/gpu/video.cpp.o
+[716/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/input_patches.cpp.o
+[717/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/debug_patches.cpp.o
+[718/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/loading_patches.cpp.o
+[719/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/aspect_ratio_patches.cpp.o
+[720/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/lua_patches.cpp.o
+[721/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/csd_modifier.cpp.o
+[722/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/MainMenuTask_patches.cpp.o
+[723/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/misc_patches.cpp.o
+[724/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/movie_patches.cpp.o
+[725/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/pause_listener.cpp.o
+[726/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/pause_patches.cpp.o
+[727/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/SaveDataTask_patches.cpp.o
+[728/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/player_patches.cpp.o
+[729/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/text_patches.cpp.o
+[730/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/ui_toggle_listener.cpp.o
+[731/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/video_patches.cpp.o
+[732/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/csd_modifier_manager.cpp.o
+[733/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/patches/TitleTask_patches.cpp.o
+[734/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/ui/button_window.cpp.o
+[735/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/ui/achievement_overlay.cpp.o
+[736/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/ui/black_bar.cpp.o
+[737/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/ui/common_menu.cpp.o
+[738/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/ui/fader.cpp.o
+[739/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/ui/achievement_menu.cpp.o
+[740/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/ui/game_window.cpp.o
+[741/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/ui/message_window.cpp.o
+[742/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/ui/imgui_utils.cpp.o
+[743/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/install/iso_file_system.cpp.o
+[744/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/install/installer.cpp.o
+[745/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/ui/installer_wizard.cpp.o
+[746/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/install/xcontent_file_system.cpp.o
+[747/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/install/hashes/episode_shadow.cpp.o
+[748/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/install/hashes/episode_sonic.cpp.o
+[749/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/install/hashes/episode_amigo.cpp.o
+[750/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/install/hashes/game.cpp.o
+[751/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/install/hashes/episode_silver.cpp.o
+[752/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/install/hashes/mission_shadow.cpp.o
+[753/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/install/hashes/mission_silver.cpp.o
+[754/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/install/hashes/mission_sonic.cpp.o
+[755/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/user/achievement_data.cpp.o
+[756/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/user/registry.cpp.o
+[757/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/user/achievement_manager.cpp.o
+[758/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/utils/bit_stream.cpp.o
+[759/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/install/update_checker.cpp.o
+[760/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/ui/options_menu.cpp.o
+[761/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/user/paths.cpp.o
+[762/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/utils/message_box.cpp.o
+[763/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/utils/host_thread.cpp.o
+[764/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/common/button_window.dds.c.o
+[765/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/common/controller.dds.c.o
+[766/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/__/thirdparty/implot/implot_items.cpp.o
+[767/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/utils/ring_buffer.cpp.o
+[768/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/common/kbm.dds.c.o
+[769/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/utils/string_utils.cpp.o
+[770/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/common/main_menu1.dds.c.o
+[771/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/common/main_menu8.dds.c.o
+[772/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/common/arrow.dds.c.o
+[773/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/common/main_menu9.dds.c.o
+[774/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/common/window.dds.c.o
+[775/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/common/sonicnext-dev.dds.c.o
+[776/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/common/select_arrow.dds.c.o
+[777/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/csd_modifiers.json.c.o
+[778/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/common/main_menu7.dds.c.o
+[779/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/installer/install_001.dds.c.o
+[780/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/installer/install_003.dds.c.o
+[781/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/installer/install_002.dds.c.o
+[782/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/installer/install_004.dds.c.o
+[783/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/installer/install_005.dds.c.o
+[784/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/installer/install_007.dds.c.o
+[785/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/game_icon.bmp.c.o
+[786/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/installer/install_008.dds.c.o
+[787/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/sounds/window_open.ogg.c.o
+[788/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/images/installer/install_006.dds.c.o
+[789/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/sounds/window_close.ogg.c.o
+[790/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/sounds/cursor.ogg.c.o
+[791/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/sounds/move.ogg.c.o
+[792/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/sounds/deside.ogg.c.o
+[793/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/sounds/cannot_deside.ogg.c.o
+[794/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/sounds/main_deside.ogg.c.o
+[795/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/os/android/curl_android_stub.cpp.o
+[796/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/mod/mod_loader.cpp.o
+[797/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/os/android/nfd_android.cpp.o
+[798/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/os/android/android_virtual_controller.cpp.o
+[799/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/os/android/android_vulkan_scaler.cpp.o
+[800/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/os/android/android_platform.cpp.o
+[801/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/os/android/android_p2_server.cpp.o
+[802/806] Building C object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/res/music/installer.ogg.c.o
+[803/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/os/android/android_mod_manager.cpp.o
+[804/806] Building CXX object MarathonRecomp/CMakeFiles/MarathonRecomp.dir/user/config.cpp.o
+[805/806] Linking CXX executable MarathonRecomp/MarathonRecomp

@@ -848,24 +848,30 @@ def patch_tools_subdirectories(src: str) -> tuple[str, int]:
     return result, count
 
 def replace_add_executable_for_android(src: str, target_name: str) -> str:
-    """Replaces add_executable(<target> ...) with syntactically valid if(ANDROID) add_library(... SHARED ...) else() add_executable(...) endif()."""
+    """Replaces ALL add_executable(<target> ...) calls (WIN32/APPLE/Linux-Android else branches) with if(ANDROID) add_library(... SHARED ...) else() add_executable(...) endif()."""
     pattern = re.compile(rf'(?m)^([ \t]*)add_executable\s*\(\s*{re.escape(target_name)}\b')
-    m = pattern.search(src)
-    if not m:
-        return src
-    indent = m.group(1)
-    open_paren = src.find('(', m.start())
-    end = find_call_end(src, open_paren)
-    inner = src[open_paren + 1:end - 1].strip()
-    rest_after_name = re.sub(rf'^{re.escape(target_name)}\s*', '', inner, count=1)
-    replacement = (
-        f"{indent}if(ANDROID)\n"
-        f"{indent}    add_library({target_name} SHARED {rest_after_name})\n"
-        f"{indent}else()\n"
-        f"{indent}    add_executable({target_name} {rest_after_name})\n"
-        f"{indent}endif()"
-    )
-    return src[:m.start()] + replacement + src[end:]
+    out = []
+    pos = 0
+    for m in pattern.finditer(src):
+        if m.start() < pos:
+            continue
+        indent = m.group(1)
+        open_paren = src.find('(', m.start())
+        end = find_call_end(src, open_paren)
+        inner = src[open_paren + 1:end - 1].strip()
+        rest_after_name = re.sub(rf'^{re.escape(target_name)}\s*', '', inner, count=1)
+        replacement = (
+            f"{indent}if(ANDROID)\n"
+            f"{indent}    add_library({target_name} SHARED {rest_after_name})\n"
+            f"{indent}else()\n"
+            f"{indent}    add_executable({target_name} {rest_after_name})\n"
+            f"{indent}endif()"
+        )
+        out.append(src[pos:m.start()])
+        out.append(replacement)
+        pos = end
+    out.append(src[pos:])
+    return "".join(out)
 
 forwarded_host_defs: list[tuple[str, str]] = []
 
